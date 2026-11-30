@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAJIAN — Editorial Summary & Article Stream</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Newsreader', 'serif'],
+          },
+          colors: {
+            surface: {
+              dark: '#0A0A0C',
+              card: '#141417',
+              hover: '#1D1D22',
+              light: '#F8F9FA',
+              lightCard: '#FFFFFF'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.5);
+    }
+
+    /* Hide scrollbar for category chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Masonry Layout (Unsplash + Uncrate Style) */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    @media (min-width: 1440px) {
+      .masonry-grid {
+        column-count: 4;
+      }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Horizontal Swipe Reader (Apple Music / YT Music Queue Style) */
+    .horizontal-reader-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .horizontal-reader-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      overflow-y: auto;
+    }
+
+    /* Highlight search match */
+    mark {
+      background-color: #f59e0b;
+      color: #000;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-surface-light text-zinc-900 dark:bg-surface-dark dark:text-zinc-100 font-sans antialiased selection:bg-amber-500 selection:text-black transition-colors duration-200">
+
+  <!-- TOP NAVIGATION BAR (YT Music / Apple Music Header) -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#0A0A0C]/85 border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="resetHome()">
+        <div class="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center font-serif font-bold text-xl tracking-tighter shadow-sm">
+          K.
+        </div>
+        <div class="hidden sm:block">
+          <span class="font-bold tracking-tight text-lg block leading-none">KAJIAN</span>
+          <span class="text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400">Editorial Stream</span>
+        </div>
+      </div>
+
+      <!-- Deep Keyword Search Bar -->
+      <div class="flex-1 max-w-2xl relative">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari kata kunci di dalam judul, ringkasan, atau isi artikel..."
+            class="w-full pl-10 pr-20 py-2 text-sm rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-zinc-500"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800"
+          >
+            Hapus
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions: Saved & Theme Toggle -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="bookmarkFilterBtn"
+          onclick="toggleSavedFilter()"
+          title="Artikel Tersimpan"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+        >
+          <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+          <span class="hidden md:inline">Tersimpan</span>
+          <span id="savedCount" class="px-1.5 py-0.2 bg-zinc-200 dark:bg-zinc-800 rounded-full text-[11px]">0</span>
+        </button>
+
+        <button
+          onclick="toggleTheme()"
+          aria-label="Toggle Dark Mode"
+          class="p-2 rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+        >
+          <!-- Sun Icon -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY MOOD CHIPS (YT Music / Apple Music Browse Pills) -->
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-zinc-100 dark:border-zinc-900">
+      <div id="categoryChips" class="flex items-center gap-2"></div>
+    </div>
+  </header>
+
+  <!-- MAIN EDITORIAL FEED (Unsplash Masonry + Uncrate Captions) -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-6 pb-28">
+
+    <!-- Search / Filter Status Bar -->
+    <div id="feedStatusBar" class="mb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+      <div id="statusText">Menampilkan kurasi ringkasan pilihan hari ini</div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>Scroll ke bawah untuk muat otomatis • Klik kartu untuk mode baca & geser kanan</span>
+      </div>
+    </div>
+
+    <!-- Masonry Container -->
+    <div id="masonryGrid" class="masonry-grid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-24 text-center max-w-md mx-auto">
+      <div class="w-12 h-12 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4 text-zinc-500">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold mb-1">Kata kunci tidak ditemukan</h3>
+      <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-4">Tidak ada artikel yang mengandung kata kunci tersebut di dalam judul maupun isi ringkasan.</p>
+      <button onclick="resetHome()" class="px-4 py-2 text-xs font-medium rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black">
+        Tampilkan Semua Artikel
+      </button>
+    </div>
+
+    <!-- Infinite Scroll Sentinel / Loader -->
+    <div id="infiniteLoader" class="py-10 flex flex-col items-center justify-center gap-2 text-zinc-500">
+      <div class="w-6 h-6 border-2 border-zinc-300 dark:border-zinc-700 border-t-amber-500 rounded-full animate-spin"></div>
+      <span class="text-xs tracking-wider uppercase">Memuat kurasi berikutnya...</span>
+    </div>
+  </main>
+
+  <!-- NOW READING MINI BAR (Apple Music / YT Music Persistent Bottom Player) -->
+  <div id="miniNowReading" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-xl hidden">
+    <div class="bg-zinc-900/95 dark:bg-zinc-800/95 backdrop-blur-xl text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-white/10 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0 cursor-pointer flex-1" onclick="reopenLastArticle()">
+        <img id="miniThumb" src="" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-zinc-800" />
+        <div class="min-w-0">
+          <div class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Lanjutkan Membaca</div>
+          <div id="miniTitle" class="text-xs font-medium truncate">Judul Artikel</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="reopenLastArticle()" class="px-3 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition">
+          Buka
+        </button>
+        <button onclick="closeMiniBar()" class="p-1.5 text-zinc-400 hover:text-white" title="Tutup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ARTICLE READER OVERLAY (HORIZONTAL RIGHT-SCROLL ENABLED) -->
+  <div id="readerOverlay" class="fixed inset-0 z-50 hidden bg-white dark:bg-[#0A0A0C] flex flex-col">
+
+    <!-- Reader Top Controls -->
+    <div class="h-14 px-4 sm:px-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0 bg-white/90 dark:bg-[#0A0A0C]/90 backdrop-blur-md">
+      <button onclick="closeReader()" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        <span>Kembali ke Feed</span>
+      </button>
+
+      <!-- Swipe / Horizontal Navigation Indicator -->
+      <div class="flex items-center gap-3">
+        <button onclick="navigateSlide(-1)" id="prevSlideBtn" class="p-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30" title="Artikel Sebelumnya (Panah Kiri)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <span id="slideCounter" class="text-xs font-mono text-zinc-500">1 / 12</span>
+        <button onclick="navigateSlide(1)" id="nextSlideBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-medium hover:opacity-90 disabled:opacity-30" title="Geser ke Kanan / Artikel Berikutnya">
+          <span>Berikutnya</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Swipe Track -->
+    <div id="readerTrack" class="horizontal-reader-track flex-1 h-[calc(100vh-3.5rem)]">
+      <!-- Slides injected dynamically -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CURATED EDITORIAL DATASET (Rich Keywords for Deep Search)
+    // =========================================================================
+    const BASE_ARTICLES = [
+      {
+        id: 'art-1',
+        category: 'Arsitektur',
+        readTime: '4 Mnt Baca',
+        date: '29 Nov 2026',
+        title: 'Brutalisme Tropis: Ketika Beton Ekspos Bertemu Vegetasi Hujan',
+        caption: 'Eksplorasi hunian modern di Asia Tenggara yang memadukan dinding beton mentah dengan ventilasi silang alami tanpa pendingin udara berlebih.',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[4/5]',
+        author: 'Raka Mahendra',
+        takeaways: [
+          'Beton ekspos memiliki massa termal tinggi yang menyerap panas siang hari dan melepaskannya perlahan saat malam.',
+          'Penempatan void vertikal dan kolam refleksi menurunkan suhu mikro ruang keluarga hingga 4 derajat Celcius.',
+          'Lumut dan tanaman rambat dibiarkan tumbuh alami pada fasad untuk meredam silau matahari khatulistiwa.'
+        ],
+        content: [
+          'Arsitektur tropis kontemporer tidak lagi bergantung pada kaca penuh yang justru memerangkap efek rumah kaca. Di Jakarta, Bandung, hingga Singapura, para arsitek kembali melirik kejujuran material beton ekspos yang dipadukan dengan kisi-kisi kayu ulin daur ulang.',
+          'Kunci utama dari pendekatan brutalisme tropis adalah porositas. Dinding tidak dibangun masif menutup lahan, melainkan diberi celah selebar 30 sentimeter di bagian atas dan bawah agar udara lembap terus bergerak.',
+          'Dengan membiarkan air hujan menyentuh permukaan dinding taman dalam, penghuni mendapatkan akustik alami sekaligus kelembapan udara yang sehat sepanjang tahun.'
+        ]
+      },
+      {
+        id: 'art-2',
+        category: 'Teknologi',
+        readTime: '5 Mnt Baca',
+        date: '28 Nov 2026',
+        title: 'Komputasi Tepi (Edge AI) & Matinya Ketergantungan Cloud',
+        caption: 'Chip neural generasi terbaru memungkinkan pemrosesan bahasa dan visual langsung di perangkat genggam tanpa mengirim data ke server pusat.',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[16/11]',
+        author: 'Nadia Kusuma',
+        takeaways: [
+          'Latensi pemrosesan turun di bawah 15 milidetik karena tidak ada paket data yang bolak-balik ke pusat data.',
+          'Privasi pengguna terjaga sepenuhnya karena dokumen sensitif diproses secara lokal di NPU perangkat.',
+          'Efisiensi baterai meningkat 40% berkat arsitektur chip 2-nanometer khusus inferensi model ringkas.'
+        ],
+        content: [
+          'Selama satu dekade terakhir, kecerdasan buatan identik dengan pusat data raksasa yang mengonsumsi megawatt listrik. Namun pergeseran besar terjadi ketika model bahasa terkompresi mampu berjalan mulus di laptop tipis dan ponsel pintar.',
+          'Bagi pekerja kreatif dan jurnalis investigasi, Edge AI berarti transkripsi wawancara, ringkasan dokumen PDF rahasia, hingga penyuntingan foto RAW dapat dilakukan di tengah hutan atau di dalam pesawat tanpa koneksi internet.',
+          'Model bisnis perangkat lunak pun bergeser dari langganan berbasis token server menjadi lisensi perangkat lunak lokal yang lebih hemat biaya jangka panjang.'
+        ]
+      },
+      {
+        id: 'art-3',
+        category: 'Desain & Gear',
+        readTime: '3 Mnt Baca',
+        date: '27 Nov 2026',
+        title: 'Filosofi Kamera Rangefinder di Era Fotografi Komputasional',
+        caption: 'Mengapa fotografer jalanan tetap memilih jendela bidik optik manual di tengah gempuran sensor ponsel berbasis kecerdasan buatan.',
+        image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[3/4]',
+        author: 'Dimas Pratama',
+        takeaways: [
+          'Jendela bidik optik memperlihatkan area di luar bingkai foto, membantu mengantisipasi subjek yang akan masuk.',
+          'Fokus manual dengan tuas mekanis menciptakan memori otot yang jauh lebih cepat daripada autofokus pada kondisi minim cahaya.',
+          'Keterbatasan fitur memaksa fotografer lebih peka terhadap komposisi cahaya dan bayangan.'
+        ],
+        content: [
+          'Kamera ponsel modern mampu menghasilkan gambar tajam dalam gelap gulita melalui penggabungan puluhan eksposur secara instan. Namun kesempurnaan algoritmik sering kali terasa steril dan seragam.',
+          'Sistem rangefinder menawarkan pengalaman taktil yang berbeda. Melalui jendela bidik optik, mata tidak melihat layar elektronik, melainkan realitas langsung dengan garis bingkai bercahaya.',
+          'Banyak fotografer dokumenter mengakui bahwa memperlambat proses pengambilan gambar justru meningkatkan rasio foto yang memiliki kekuatan emosional.'
+        ]
+      },
+      {
+        id: 'art-4',
+        category: 'Ekonomi & Bisnis',
+        readTime: '6 Mnt Baca',
+        date: '26 Nov 2026',
+        title: 'Kebangkitan Micro-SaaS: Bisnis Perangkat Lunak Satu Orang',
+        caption: 'Bagaimana pengembang independen membangun produk digital beromzet ratusan juta per bulan tanpa pendanaan modal ventura.',
+        image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[16/10]',
+        author: 'Surya Wijaya',
+        takeaways: [
+          'Fokus memecahkan satu masalah spesifik pada ceruk pasar B2B yang diabaikan perusahaan raksasa.',
+          'Biaya operasional ditekan seminimal mungkin dengan infrastruktur serverless dan otomasi layanan pelanggan.',
+          'Profitabilitas sejak bulan pertama menggantikan budaya bakar uang demi pertumbuhan pengguna semu.'
+        ],
+        content: [
+          'Era startup dengan ratusan karyawan dan kantor mewah mulai mendapat tandingan serius dari gerakan solo-founder. Dengan bantuan perkakas otomasi modern, satu orang kini sanggup merancang, memasarkan, dan memelihara aplikasi global.',
+          'Alih-alih mengejar jutaan pengguna gratis, pelaku Micro-SaaS menargetkan 500 hingga 1.000 pelanggan bisnis yang bersedia membayar biaya berlangganan bulanan demi efisiensi kerja mereka.',
+          'Kebebasan menentukan arah produk tanpa tekanan dewan direksi menjadi daya tarik utama model bisnis ramping ini.'
+        ]
+      },
+      {
+        id: 'art-5',
+        category: 'Kopi & Kuliner',
+        readTime: '4 Mnt Baca',
+        date: '25 Nov 2026',
+        title: 'Fermentasi Anaerobik pada Kopi Spesialti Nusantara',
+        caption: 'Proses pascapanen dalam tangki kedap udara yang melahirkan profil rasa buah tropis kompleks dari biji Arabika dataran tinggi.',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[4/5]',
+        author: 'Clara Tan',
+        takeaways: [
+          'Tangki fermentasi tertutup memperlambat pemecahan gula oleh mikroorganisme spesifik selama 72 hingga 120 jam.',
+          'Suhu dan tingkat keasaman (pH) dipantau ketat untuk mencegah cacat rasa over-fermented.',
+          'Menghasilkan catatan rasa unik seperti nangka matang, markisa, hingga cokelat hitam pekat.'
+        ],
+        content: [
+          'Petani kopi di Gayo, Bajawa, hingga Kintamani kini bertransformasi menjadi ahli biokimia terapan. Metode pengolahan pascapanen tidak lagi sekadar cuci bersih atau jemur kering konvensional.',
+          'Dalam proses anaerobik, ceri kopi matang dimasukkan ke dalam drum kedap oksigen ber katup satu arah. Lingkungan tanpa oksigen memicu ragi dan bakteri tertentu bekerja lebih lambat dan terukur.',
+          'Hasil seduhannya memberikan pengalaman sensorik baru bagi penikmat manual brew, meski tetap menuntut presisi tinggi saat penyangraian (roasting).'
+        ]
+      },
+      {
+        id: 'art-6',
+        category: 'Psikologi & Produktivitas',
+        readTime: '5 Mnt Baca',
+        date: '24 Nov 2026',
+        title: 'Jeda Kognitif: Mengapa Kebosanan Penting bagi Kreativitas',
+        caption: 'Menjauh sejenak dari stimulasi layar tanpa henti untuk mengaktifkan Default Mode Network pada otak manusia.',
+        image: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[3/4]',
+        author: 'Dr. Aris Setiawan',
+        takeaways: [
+          'Mengisi setiap detik waktu tunggu dengan menggulir media sosial menghambat konsolidasi memori jangka panjang.',
+          'Saat otak tidak fokus pada tugas eksternal, jaringan saraf bawah sadar menghubungkan ide-ide yang tampak terpisah.',
+          'Berjalan kaki 20 menit tanpa ponsel meningkatkan skor pemecahan masalah kreatif hingga 60%.'
+        ],
+        content: [
+          'Manusia modern hampir tidak pernah benar-benar bosan. Antrean kasir, perjalanan kereta, hingga jeda lima menit sebelum rapat selalu diisi dengan layar ponsel.',
+          'Secara neurologis, kondisi tanpa stimulasi eksternal bukanlah waktu yang terbuang. Di saat itulah Default Mode Network (DMN) mengambil alih, merapikan ingatan, dan mensintesis solusi atas masalah rumit yang sedang kita hadapi.',
+          'Menjadwalkan waktu hening tanpa gawai setiap hari kini menjadi keterampilan bertahan hidup bagi para pemikir dan kreator.'
+        ]
+      },
+      {
+        id: 'art-7',
+        category: 'Otomotif & Mobilitas',
+        readTime: '4 Mnt Baca',
+        date: '23 Nov 2026',
+        title: 'Restomod Klasik: Menanamkan Jantung Listrik pada Bodi Legendaris',
+        caption: 'Perpaduan estetika desain otomotif era 1970-an dengan akselerasi instan dan keheningan motor elektrik modern.',
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[16/10]',
+        author: 'Bima Sakti',
+        takeaways: [
+          'Distribusi bobot baterai ditempatkan di ruang mesin depan dan terowongan transmisi agar karakter pengendalian tetap seimbang.',
+          'Panel instrumen analog dipertahankan namun jarum penunjuknya digerakkan oleh sinyal digital untuk membaca kapasitas baterai.',
+          'Memperpanjang usia pakai sasis ikonik tanpa emisi gas buang di pusat kota.'
+        ],
+        content: [
+          'Mobil modern menawarkan keamanan dan aerodinamika tingkat tinggi, tetapi sering kali kehilangan karakter visual yang ikonik. Bengkel restomod menjawab dilema ini dengan merestorasi total sasis klasik lalu mengganti mesin pembakaran internalnya.',
+          'Tantangan terbesar bukanlah memasang motor listrik, melainkan menjaga jiwa berkendara mobil tersebut. Suspensi ditingkatkan dengan peredam adaptif dan sistem pengereman regeneratif dikalibrasi halus.',
+          'Hasilnya adalah kendaraan harian yang memikat mata di setiap persimpangan jalan sekaligus bebas perawatan rutin penggantian oli dan busi.'
+        ]
+      },
+      {
+        id: 'art-8',
+        category: 'Sains & Lingkungan',
+        readTime: '5 Mnt Baca',
+        date: '22 Nov 2026',
+        title: 'Material Kayu Transparan sebagai Pengganti Kaca Gedung',
+        caption: 'Inovasi selulosa kayu yang dimodifikasi secara kimiawi menghasilkan panel bangunan lebih kuat dari kaca dan jauh lebih hemat energi.',
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80',
+        aspect: 'aspect-[4/5]',
+        author: 'Larasati Putri',
+        takeaways: [
+          'Lignin dihilangkan dari serat kayu lalu diisi polimer bio-epoksi sehingga cahaya dapat menembus hingga 85%.',
+          'Tidak mudah pecah berkeping-keping saat terkena benturan keras dibandingkan kaca silika konvensional.',
+          'Kemampuan isolasi termalnya lima kali lebih baik sehingga menekan beban pendingin ruangan gedung bertingkat.'
+        ],
+        content: [
+          'Kaca telah mendominasi fasad gedung pencakar langit selama lebih dari satu abad, meski memiliki kelemahan besar dalam hal transfer panas dan jejak karbon produksinya.',
+          'Peneliti material menemukan bahwa dengan mengekstrak lignin—komponen yang memberi warna cokelat pada kayu—dan menggantinya dengan resin transparan ramah lingkungan, kayu berubah menjadi material tembus cahaya yang kokoh.',
+          'Cahaya yang masuk melalui kayu transparan tersebar lembut tanpa menyilaukan mata, menciptakan pencahayaan alami yang ideal untuk ruang kerja dan museum.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let allArticles = [...BASE_ARTICLES];
+    let filteredArticles = [...allArticles];
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+    let showSavedOnly = false;
+    let savedIds = JSON.parse(localStorage.getItem('kajian_saved_ids') || '[]');
+    let lastReadArticleId = localStorage.getItem('kajian_last_read') || null;
+    let currentSlideIndex = 0;
+    let isLoadingMore = false;
+    let batchCounter = 1;
+
+    // =========================================================================
+    // 3. INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderCategoryChips();
+      updateSavedBadge();
+      applyFilters();
+      setupInfiniteScroll();
+      setupKeyboardShortcuts();
+      restoreMiniBar();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('kajian_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      localStorage.setItem('kajian_theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // =========================================================================
+    // 4. CATEGORY CHIPS & SEARCH FILTERING
+    // =========================================================================
+    function renderCategoryChips() {
+      const categories = ['Semua', ...new Set(BASE_ARTICLES.map(a => a.category))];
+      const container = document.getElementById('categoryChips');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory && !showSavedOnly;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
+              isActive
+                ? 'bg-zinc-900 text-white dark:bg-white dark:text-black shadow-sm'
+                : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      showSavedOnly = false;
+      updateSavedButtonVisual();
+      renderCategoryChips();
+      applyFilters();
+    }
+
+    function toggleSavedFilter() {
+      showSavedOnly = !showSavedOnly;
+      updateSavedButtonVisual();
+      renderCategoryChips();
+      applyFilters();
+    }
+
+    function updateSavedButtonVisual() {
+      const btn = document.getElementById('bookmarkFilterBtn');
+      if (showSavedOnly) {
+        btn.classList.add('ring-2', 'ring-amber-500', 'bg-amber-500/10');
+      } else {
+        btn.classList.remove('ring-2', 'ring-amber-500', 'bg-amber-500/10');
+      }
+    }
+
+    // Real-time deep keyword search across title, caption, takeaways, content, author, category
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
+      applyFilters();
+    });
+
+    function clearSearch() {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      applyFilters();
+    }
+
+    function resetHome() {
+      activeCategory = 'Semua';
+      showSavedOnly = false;
+      clearSearch();
+      updateSavedButtonVisual();
+      renderCategoryChips();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyFilters() {
+      const q = searchQuery.toLowerCase();
+
+      filteredArticles = allArticles.filter(art => {
+        if (showSavedOnly && !savedIds.includes(art.id)) return false;
+        if (!showSavedOnly && activeCategory !== 'Semua' && art.category !== activeCategory) return false;
+
+        if (!q) return true;
+
+        const searchableCorpus = [
+          art.title,
+          art.caption,
+          art.category,
+          art.author,
+          ...art.takeaways,
+          ...art.content
+        ].join(' ').toLowerCase();
+
+        return searchableCorpus.includes(q);
+      });
+
+      renderMasonryGrid();
+      updateStatusText();
+    }
+
+    function updateStatusText() {
+      const statusEl = document.getElementById('statusText');
+      const loader = document.getElementById('infiniteLoader');
+
+      if (searchQuery) {
+        statusEl.innerHTML = `Ditemukan <strong class="text-zinc-900 dark:text-white">${filteredArticles.length}</strong> artikel untuk kata kunci "<span class="text-amber-500 font-medium">${escapeHtml(searchQuery)}</span>"`;
+        loader.classList.add('hidden');
+      } else if (showSavedOnly) {
+        statusEl.innerHTML = `Menampilkan <strong class="text-zinc-900 dark:text-white">${filteredArticles.length}</strong> artikel tersimpan`;
+        loader.classList.add('hidden');
+      } else {
+        statusEl.innerHTML = `Menampilkan kurasi <strong class="text-zinc-900 dark:text-white">${activeCategory}</strong> (${filteredArticles.length} ringkasan)`;
+        loader.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 5. UNSPLASH + UNCRATE MASONRY RENDERER
+    // =========================================================================
+    function renderMasonryGrid() {
+      const grid = document.getElementById('masonryGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filteredArticles.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filteredArticles.map((art, index) => {
+        const isSaved = savedIds.includes(art.id);
+        const matchSnippet = getSearchContextSnippet(art, searchQuery);
+
+        return `
+          <article class="masonry-item group cursor-pointer" onclick="openReader(${index})">
+            <!-- Unsplash-style crisp image container -->
+            <div class="relative overflow-hidden rounded-xl bg-zinc-200 dark:bg-zinc-900 ${art.aspect}">
+              <img
+                src="${art.image}"
+                alt="${escapeHtml(art.title)}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <!-- Subtle top overlay badges -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-black/75 text-white backdrop-blur-md">
+                  ${art.category}
+                </span>
+              </div>
+
+              <button
+                onclick="event.stopPropagation(); toggleSaveArticle('${art.id}')"
+                aria-label="Simpan artikel"
+                class="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black text-white backdrop-blur-md transition-transform active:scale-90"
+              >
+                <svg class="w-4 h-4 ${isSaved ? 'fill-amber-400 text-amber-400' : 'text-white'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                </svg>
+              </button>
+
+              <!-- Read time pill on hover -->
+              <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/95 text-black shadow">
+                  Baca Ringkasan →
+                </span>
+              </div>
+            </div>
+
+            <!-- Uncrate-style Editorial Caption directly beneath photo -->
+            <div class="pt-3.5 px-0.5">
+              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+                <span>${art.readTime}</span>
+                <span>•</span>
+                <span>${art.author}</span>
+              </div>
+
+              <h2 class="text-base sm:text-[17px] font-bold leading-snug text-zinc-900 dark:text-zinc-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                ${highlightText(art.title, searchQuery)}
+              </h2>
+
+              <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-3">
+                ${highlightText(art.caption, searchQuery)}
+              </p>
+
+              ${matchSnippet ? `
+                <div class="mt-2.5 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-xs text-zinc-700 dark:text-zinc-300">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-0.5">Kecocokan di dalam isi artikel:</span>
+                  "...${highlightText(matchSnippet, searchQuery)}..."
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. INFINITE SCROLL DOWNWARD (CONTINUOUS STREAM)
+    // =========================================================================
+    function setupInfiniteScroll() {
+      const loader = document.getElementById('infiniteLoader');
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !isLoadingMore && !searchQuery && !showSavedOnly) {
+          loadMoreArticles();
+        }
+      }, { rootMargin: '200px' });
+
+      observer.observe(loader);
+    }
+
+    function loadMoreArticles() {
+      isLoadingMore = true;
+      setTimeout(() => {
+        batchCounter++;
+        const nextBatch = BASE_ARTICLES.map((item, idx) => ({
+          ...item,
+          id: `${item.id}-vol-${batchCounter}-${idx}`,
+          date: `Edisi Arsip #${batchCounter}`
+        }));
+
+        // Shuffle slightly for editorial variety
+        nextBatch.sort(() => Math.random() - 0.5);
+        allArticles = [...allArticles, ...nextBatch];
+        applyFilters();
+        isLoadingMore = false;
+      }, 450);
+    }
+
+    // =========================================================================
+    // 7. HORIZONTAL RIGHT-SCROLL READER (SWIPE / ARROW KEYS / BUTTONS)
+    // =========================================================================
+    function openReader(startIndex) {
+      currentSlideIndex = startIndex;
+      const overlay = document.getElementById('readerOverlay');
+      const track = document.getElementById('readerTrack');
+
+      // Render all currently filtered articles as horizontal slides
+      track.innerHTML = filteredArticles.map((art, idx) => {
+        const isSaved = savedIds.includes(art.id);
+        return `
+          <section class="horizontal-reader-slide px-4 sm:px-8 py-8 sm:py-12" data-index="${idx}">
+            <div class="max-w-3xl mx-auto pb-20">
+
+              <!-- Swipe Hint Banner for First-Time Orientation -->
+              <div class="mb-6 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+                <span class="uppercase tracking-widest font-semibold text-amber-600 dark:text-amber-400">${art.category}</span>
+                <span>Geser ke kanan untuk artikel berikutnya →</span>
+              </div>
+
+              <!-- Headline & Meta -->
+              <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-zinc-900 dark:text-white mb-4">
+                ${highlightText(art.title, searchQuery)}
+              </h1>
+
+              <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">
+                ${highlightText(art.caption, searchQuery)}
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 py-3 mb-8 border-y border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 dark:text-zinc-400">
+                <div class="flex items-center gap-3">
+                  <span class="font-semibold text-zinc-900 dark:text-zinc-200">${art.author}</span>
+                  <span>•</span>
+                  <span>${art.date}</span>
+                  <span>•</span>
+                  <span>${art.readTime}</span>
+                </div>
+                <button
+                  onclick="toggleSaveArticle('${art.id}', true)"
+                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-medium transition"
+                >
+                  <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-amber-400 text-amber-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                  </svg>
+                  <span>${isSaved ? 'Tersimpan' : 'Simpan Artikel'}</span>
+                </button>
+              </div>
+
+              <!-- Hero Image -->
+              <figure class="mb-8">
+                <img
+                  src="${art.image}"
+                  alt="${escapeHtml(art.title)}"
+                  class="w-full max-h-[520px] object-cover rounded-2xl shadow-lg bg-zinc-100 dark:bg-zinc-900"
+                />
+              </figure>
+
+              <!-- Executive Summary Box (Poin Inti) -->
+              <div class="mb-8 p-6 rounded-2xl bg-zinc-100 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800">
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400 mb-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                  <span>Ringkasan Utama (Key Takeaways)</span>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-base text-zinc-800 dark:text-zinc-200">
+                  ${art.takeaways.map(point => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-amber-500 font-bold mt-0.5">•</span>
+                      <span>${highlightText(point, searchQuery)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <!-- Full Editorial Body -->
+              <div class="space-y-5 font-serif text-lg sm:text-xl leading-relaxed text-zinc-800 dark:text-zinc-200">
+                ${art.content.map(p => `<p>${highlightText(p, searchQuery)}</p>`).join('')}
+              </div>
+
+              <!-- Next Article Prompt Card at Bottom of Slide -->
+              ${idx < filteredArticles.length - 1 ? `
+                <div class="mt-12 pt-8 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-widest text-zinc-500 block">Selanjutnya dalam Antrean</span>
+                    <span class="font-bold text-base text-zinc-900 dark:text-white">${escapeHtml(filteredArticles[idx + 1].title)}</span>
+                  </div>
+                  <button onclick="navigateSlide(1)" class="shrink-0 px-4 py-2.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-semibold hover:opacity-90">
+                    Geser Kanan →
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Jump immediately to clicked article slide
+      track.scrollTo({
+        left: startIndex * track.clientWidth,
+        behavior: 'instant'
+      });
+
+      updateReaderControls(startIndex);
+      recordLastRead(filteredArticles[startIndex]);
+
+      // Track horizontal scroll position when user swipes right/left
+      let scrollTimeout;
+      track.onscroll = () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          const newIndex = Math.round(track.scrollLeft / track.clientWidth);
+          if (newIndex !== currentSlideIndex && filteredArticles[newIndex]) {
+            currentSlideIndex = newIndex;
+            updateReaderControls(newIndex);
+            recordLastRead(filteredArticles[newIndex]);
+          }
+        }, 60);
+      };
+    }
+
+    function navigateSlide(direction) {
+      const track = document.getElementById('readerTrack');
+      const targetIndex = Math.max(0, Math.min(filteredArticles.length - 1, currentSlideIndex + direction));
+      currentSlideIndex = targetIndex;
+      track.scrollTo({
+        left: targetIndex * track.clientWidth,
+        behavior: 'smooth'
+      });
+      updateReaderControls(targetIndex);
+      recordLastRead(filteredArticles[targetIndex]);
+    }
+
+    function updateReaderControls(index) {
+      document.getElementById('slideCounter').textContent = `${index + 1} / ${filteredArticles.length}`;
+      document.getElementById('prevSlideBtn').disabled = index === 0;
+      document.getElementById('nextSlideBtn').disabled = index === filteredArticles.length - 1;
+    }
+
+    function closeReader() {
+      document.getElementById('readerOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+      restoreMiniBar();
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const readerOpen = !document.getElementById('readerOverlay').classList.contains('hidden');
+        if (!readerOpen) return;
+
+        if (e.key === 'Escape') closeReader();
+        if (e.key === 'ArrowRight') navigateSlide(1);
+        if (e.key === 'ArrowLeft') navigateSlide(-1);
+      });
+    }
+
+    // =========================================================================
+    // 8. BOOKMARKS & "NOW READING" MINI BAR
+    // =========================================================================
+    function toggleSaveArticle(id, insideReader = false) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem('kajian_saved_ids', JSON.stringify(savedIds));
+      updateSavedBadge();
+      applyFilters();
+
+      if (insideReader) {
+        const currentArt = filteredArticles[currentSlideIndex];
+        if (currentArt) openReader(currentSlideIndex);
+      }
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCount').textContent = savedIds.length;
+    }
+
+    function recordLastRead(article) {
+      if (!article) return;
+      lastReadArticleId = article.id;
+      localStorage.setItem('kajian_last_read', article.id);
+    }
+
+    function restoreMiniBar() {
+      if (!lastReadArticleId) return;
+      const art = allArticles.find(a => a.id === lastReadArticleId);
+      if (!art) return;
+
+      document.getElementById('miniThumb').src = art.image;
+      document.getElementById('miniTitle').textContent = art.title;
+      document.getElementById('miniNowReading').classList.remove('hidden');
+    }
+
+    function reopenLastArticle() {
+      const idx = filteredArticles.findIndex(a => a.id === lastReadArticleId);
+      if (idx !== -1) {
+        openReader(idx);
+      } else {
+        resetHome();
+        const freshIdx = filteredArticles.findIndex(a => a.id === lastReadArticleId);
+        if (freshIdx !== -1) openReader(freshIdx);
+      }
+    }
+
+    function closeMiniBar() {
+      document.getElementById('miniNowReading').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. SEARCH HIGHLIGHTING & TEXT HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function highlightText(text, query) {
+      const safeText = escapeHtml(text);
+      if (!query) return safeText;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedQuery})`, 'gi');
+      return safeText.replace(regex, '<mark>$1</mark>');
+    }
+
+    function getSearchContextSnippet(article, query) {
+      if (!query) return null;
+      const q = query.toLowerCase();
+      // Only show snippet if match is inside takeaways or body content (not already visible in title/caption)
+      if (article.title.toLowerCase().includes(q) || article.caption.toLowerCase().includes(q)) {
+        return null;
+      }
+      const deepText = [...article.takeaways, ...article.content].join(' ');
+      const idx = deepText.toLowerCase().indexOf(q);
+      if (idx === -1) return null;
+
+      const start = Math.max(0, idx - 45);
+      const end = Math.min(deepText.length, idx + query.length + 65);
+      return deepText.slice(start, end);
+    }
+  </script>
+</body>
+</html>
