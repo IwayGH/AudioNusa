@@ -118,35 +118,100 @@
     }
 
     /* ============================================================
-       LIGHT THEME — Paper Edition (aktif saat .dark dihapus dari <html>)
-       Hero & area di atas gambar gelap tetap terang (overlay dark).
+       LIGHT THEME — Studio Edition (aktif saat .dark dihapus dari <html>)
+       Estetika modern: paper hangat lembut, bayangan halus, border tipis,
+       sudut membulat, aksen lime/red yang restrained. Hero & area di atas
+       gambar gelap tetap terang (overlay dark).
        ============================================================ */
-    html:not(.dark) body { background:#F2F0E9; color:#070708; }
+    html:not(.dark) {
+      --lt-bg:        #F7F7F4;   /* paper hangat lembut */
+      --lt-surface:   #FFFFFF;   /* kartu / input */
+      --lt-surface-2: #F1F1ED;   /* chip inactive, secondary surface */
+      --lt-border:    #E3E3DD;   /* border tipis netral */
+      --lt-border-2:  #D4D4CC;   /* border interaktif */
+      --lt-ink:       #1A1A1A;   /* teks utama (bukan pure black) */
+      --lt-ink-soft:  #4B4B4B;   /* teks sekunder */
+      --lt-ink-mute:  #8A8A82;   /* teks mute / meta */
+      --lt-shadow:    0 1px 2px rgba(20,20,20,0.04), 0 4px 16px rgba(20,20,20,0.05);
+      --lt-shadow-md: 0 2px 6px rgba(20,20,20,0.06), 0 10px 28px rgba(20,20,20,0.07);
+      --lt-radius:    14px;
+    }
+    html:not(.dark) body { background:var(--lt-bg); color:var(--lt-ink); }
 
-    /* Header */
-    html:not(.dark) header { background-color: rgba(242,240,233,0.92) !important; }
-    html:not(.dark) header .border-lime-400 { border-color:#D4FF00; }
+    /* Header: glass putih bersih + border tipis bawah, bukan border tebal */
+    html:not(.dark) header {
+      background-color: rgba(255,255,255,0.78) !important;
+      border-bottom: 1px solid var(--lt-border) !important;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset;
+    }
+    html:not(.dark) header .border-lime-400 { border-color:transparent !important; }
 
-    /* Search input */
-    html:not(.dark) #searchInput { background:#FFFFFF; border-color:#070708; color:#070708; }
-    html:not(.dark) #searchInput::placeholder { color:#71717A; }
-    html:not(.dark) #searchInput:focus { border-color:#D4FF00; }
-    html:not(.dark) header .text-lime-400 { color:#070708; } /* search icon: lime tak kontras di paper */
+    /* Logo box di light: softer shadow, keep lime bg */
+    html:not(.dark) header .bg-lime-400[style*="box-shadow"] {
+      box-shadow: 0 2px 8px rgba(212,255,0,0.45) !important;
+      border-color: var(--lt-border) !important;
+    }
 
-    /* Header buttons */
-    html:not(.dark) #bookmarkFilterBtn { border-color:#070708; color:#070708; }
-    html:not(.dark) #bookmarkFilterBtn:hover { border-color:#FF2D2D; color:#FF2D2D; }
-    html:not(.dark) button[onclick="toggleTheme()"] { border-color:#070708; color:#070708; }
+    /* Search input: pill lembut dengan border tipis + focus ring lime */
+    html:not(.dark) #searchInput {
+      background: var(--lt-surface);
+      border: 1px solid var(--lt-border-2);
+      color: var(--lt-ink);
+      border-radius: 999px;
+      box-shadow: var(--lt-shadow);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    html:not(.dark) #searchInput::placeholder { color: var(--lt-ink-mute); }
+    html:not(.dark) #searchInput:focus {
+      border-color: #B8E600;
+      box-shadow: 0 0 0 3px rgba(212,255,0,0.25), var(--lt-shadow);
+    }
+    html:not(.dark) header .text-lime-400 { color: var(--lt-ink-mute); }
 
-    /* Category chips */
-    html:not(.dark) #categoryChips button:not(.chip-active) { border-color:#070708; color:#070708; }
-    html:not(.dark) #categoryChips button:not(.chip-active):hover { border-color:#FF2D2D; color:#FF2D2D; }
+    /* Header buttons: pill outline lembut */
+    html:not(.dark) #bookmarkFilterBtn,
+    html:not(.dark) button[onclick="toggleTheme()"] {
+      border: 1px solid var(--lt-border-2);
+      color: var(--lt-ink);
+      border-radius: 999px;
+      background: var(--lt-surface);
+      box-shadow: var(--lt-shadow);
+      transition: all .2s;
+    }
+    html:not(.dark) #bookmarkFilterBtn:hover,
+    html:not(.dark) button[onclick="toggleTheme()"]:hover {
+      border-color: #FF2D2D; color:#FF2D2D;
+      box-shadow: 0 0 0 3px rgba(255,45,45,0.12);
+    }
 
-    /* Base text flips (kecuali hero yang di atas gambar gelap) */
+    /* Category chips: modern pill — inactive surface lembut, active lime fill */
+    html:not(.dark) #categoryChips button {
+      border-radius: 999px;
+      transition: all .2s ease;
+    }
+    html:not(.dark) #categoryChips button:not(.chip-active) {
+      border: 1px solid var(--lt-border);
+      color: var(--lt-ink-soft);
+      background: var(--lt-surface);
+      box-shadow: var(--lt-shadow);
+    }
+    html:not(.dark) #categoryChips button:not(.chip-active):hover {
+      border-color: #B8E600; color: #1A1A1A;
+      box-shadow: 0 0 0 3px rgba(212,255,0,0.18), var(--lt-shadow);
+      transform: translateY(-1px);
+    }
+    html:not(.dark) #categoryChips button.chip-active {
+      background: #1A1A1A !important;
+      border-color: #1A1A1A !important;
+      color: #D4FF00 !important;
+      box-shadow: 0 4px 14px rgba(20,20,20,0.18);
+    }
+
+    /* Base text flips */
     html:not(.dark) main,
     html:not(.dark) header,
     html:not(.dark) #readerOverlay,
-    html:not(.dark) #miniNowReading { color:#070708; }
+    html:not(.dark) #miniNowReading { color: var(--lt-ink); }
 
     html:not(.dark) main .text-zinc-200,
     html:not(.dark) main .text-zinc-300,
@@ -158,48 +223,96 @@
     html:not(.dark) #readerOverlay .text-zinc-300,
     html:not(.dark) #readerOverlay .text-zinc-400,
     html:not(.dark) #readerOverlay .text-zinc-500,
-    html:not(.dark) #miniNowReading .text-zinc-400 { color:#52525B; }
+    html:not(.dark) #miniNowReading .text-zinc-400 { color: var(--lt-ink-soft); }
 
     html:not(.dark) main .text-paper,
     html:not(.dark) #readerOverlay .text-paper,
-    html:not(.dark) #miniNowReading .text-paper { color:#070708; }
+    html:not(.dark) #miniNowReading .text-paper { color: var(--lt-ink); }
 
-    /* Aksen lime sebagai TEKS tak kontras di paper → jadi hot-red */
+    /* Aksen lime sebagai TEKS tak kontras di paper → jadi deep ink + lime underline feel;
+       pakai hot-red restrained agar tetap elegan */
     html:not(.dark) main .text-lime-400,
     html:not(.dark) header .text-lime-400,
     html:not(.dark) #readerOverlay .text-lime-400,
-    html:not(.dark) #miniNowReading .text-lime-400 { color:#FF2D2D; }
-    /* Tapi brand NUSA & logo box tetap lime (bg lime + teks ink) — bg-lime-400 tak ter-flip */
+    html:not(.dark) #miniNowReading .text-lime-400 { color:#0F7A0F; }
+    /* brand NUSA & logo box tetap lime bg */
 
-    /* Equalizer dekoratif: lime tak kelihatan di paper → red */
-    html:not(.dark) .eq span { background:#FF2D2D; }
+    /* Equalizer dekoratif: lime tak kontras di paper → deep green */
+    html:not(.dark) .eq span { background:#0F7A0F; }
 
-    /* Masonry card */
-    html:not(.dark) .masonry-item .bg-ink-850 { background:#FFFFFF; }
-    html:not(.dark) .masonry-item .border-ink-700 { border-color:#070708; }
-    html:not(.dark) .masonry-item .border-ink-700.group-hover\:border-lime-400:hover { border-color:#D4FF00; }
+    /* Marquee strip: ganti lime hard → soft mint agar tidak silau */
+    html:not(.dark) .bg-lime-400.text-ink-950 {
+      background:#EAFBC4 !important;
+      color:#1A1A1A !important;
+      border-bottom-color:#D4D4CC !important;
+    }
 
-    /* Card save button di atas gambar: tetap dark (bg-ink-950) — kontras di gambar */
-    /* (tidak di-flip) */
+    /* Masonry card: putih bersih, rounded, shadow halus, border tipis */
+    html:not(.dark) .masonry-item .bg-ink-850 {
+      background: var(--lt-surface);
+      border-radius: var(--lt-radius);
+      box-shadow: var(--lt-shadow);
+    }
+    html:not(.dark) .masonry-item .border-ink-700 { border: 1px solid var(--lt-border) !important; }
+    html:not(.dark) .masonry-item .border-ink-700.group-hover\:border-lime-400 { transition: box-shadow .25s, transform .25s, border-color .25s; }
+    html:not(.dark) .masonry-item .border-ink-700.group-hover\:border-lime-400:hover {
+      border-color: var(--lt-border-2) !important;
+      box-shadow: var(--lt-shadow-md);
+      transform: translateY(-3px);
+    }
+    /* Card meta text lembut */
+    html:not(.dark) .masonry-item .text-zinc-500 { color: var(--lt-ink-mute) !important; }
 
-    /* Reader overlay */
-    html:not(.dark) #readerOverlay { background:#F2F0E9; }
-    html:not(.dark) #readerOverlay > div:first-child { background-color: rgba(242,240,233,0.95) !important; }
-    html:not(.dark) #readerOverlay .border-ink-800 { border-color:#070708; }
-    html:not(.dark) #readerOverlay .border-ink-700 { border-color:#070708; }
-    html:not(.dark) #readerOverlay .bg-ink-950\/95 { background-color: rgba(242,240,233,0.95) !important; }
-    /* Reader key-takeaways box: bg lime/5 → keep (transparan redish ok di paper) */
-    html:not(.dark) #readerOverlay .bg-lime-400\/5 { background-color: rgba(212,255,0,0.12); }
+    /* Card save button di atas gambar: tetap dark (kontras di gambar) */
 
-    /* Mini bar */
-    html:not(.dark) #miniNowReading .bg-ink-900 { background:#FFFFFF; }
-    html:not(.dark) #miniNowReading .border-lime-400 { border-color:#D4FF00; }
+    /* Reader overlay: paper hangat + panel bersih */
+    html:not(.dark) #readerOverlay { background: var(--lt-bg); }
+    html:not(.dark) #readerOverlay > div:first-child {
+      background-color: rgba(255,255,255,0.96) !important;
+      box-shadow: var(--lt-shadow-md);
+    }
+    html:not(.dark) #readerOverlay .border-ink-800 { border-color: var(--lt-border) !important; }
+    html:not(.dark) #readerOverlay .border-ink-700 { border-color: var(--lt-border) !important; }
+    html:not(.dark) #readerOverlay .bg-ink-950\/95 { background-color: rgba(255,255,255,0.96) !important; }
+    /* Reader key-takeaways box: soft lime tint */
+    html:not(.dark) #readerOverlay .bg-lime-400\/5 { background-color: rgba(15,122,15,0.06); border:1px solid rgba(15,122,15,0.15); }
+
+    /* Mini bar: putih + shadow + rounded */
+    html:not(.dark) #miniNowReading .bg-ink-900 {
+      background: var(--lt-surface);
+      border-radius: 12px;
+      box-shadow: var(--lt-shadow-md);
+    }
+    html:not(.dark) #miniNowReading .border-lime-400 { border-color: var(--lt-border) !important; }
 
     /* Infinite loader text */
-    html:not(.dark) #infiniteLoader { color:#71717A; }
+    html:not(.dark) #infiniteLoader { color: var(--lt-ink-mute); }
+    html:not(.dark) #infiniteLoader .sticker {
+      border-radius: 999px;
+      box-shadow: var(--lt-shadow);
+    }
 
     /* Empty state */
-    html:not(.dark) #emptyState .text-zinc-400 { color:#52525B; }
+    html:not(.dark) #emptyState .text-zinc-400 { color: var(--lt-ink-soft); }
+
+    /* Footer input + select: pill konsisten */
+    html:not(.dark) footer input[type="email"],
+    html:not(.dark) footer select {
+      background: var(--lt-surface) !important;
+      border: 1px solid var(--lt-border-2) !important;
+      color: var(--lt-ink) !important;
+      border-radius: 8px;
+      box-shadow: var(--lt-shadow);
+    }
+    html:not(.dark) footer input[type="email"]:focus { border-color:#B8E600 !important; }
+    html:not(.dark) footer .text-zinc-400 { color: var(--lt-ink-soft) !important; }
+    html:not(.dark) footer a:hover { color:#0F7A0F !important; }
+    html:not(.dark) footer .bg-ink-850 { background: var(--lt-surface) !important; }
+
+    /* Scrollbar tipis di light */
+    html:not(.dark) ::-webkit-scrollbar { width:10px; height:10px; }
+    html:not(.dark) ::-webkit-scrollbar-thumb { background: var(--lt-border-2); border-radius: 999px; }
+    html:not(.dark) ::-webkit-scrollbar-track { background: transparent; }
   </style>
 </head>
 <body class="bg-ink-950 text-paper font-sans antialiased selection:bg-lime-400 selection:text-ink-950">
@@ -379,15 +492,10 @@
         <!-- Col 2: Jelajah -->
         <div>
           <h4 class="display text-xs text-paper mb-3 flex items-center gap-2">
-            <span class="w-3 h-3 bg-lime-400 inline-block"></span> JELAJAH
+            <span class="w-3 h-3 bg-lime-400 inline-block"></span> <span data-i18n="footer_explore">JELAJAH</span>
           </h4>
-          <ul class="space-y-2 text-xs font-mono text-zinc-400">
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Terkini</a></li>
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Tradisi & Etnik</a></li>
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Indie & Lokal</a></li>
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Field Recording</a></li>
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Format & Fisik</a></li>
-            <li><a href="#" class="hover:text-lime-400 transition-colors">→ Industri & Bisnis</a></li>
+          <ul id="footerExploreList" class="space-y-2 text-xs font-mono text-zinc-400">
+            <!-- diisi dinamis oleh renderFooterExplore() agar identik dengan tombol kategori -->
           </ul>
         </div>
 
@@ -2186,6 +2294,8 @@
         end_msg: 'Itu saja drop kali ini · scroll ke atas untuk eksplorasi kategori',
         back_top: '↑ KEMBALI KE ATAS',
         cat_all: 'Semua',
+        footer_explore: 'JELAJAH',
+        footer_explore_all: 'Semua Kategori',
         next_queue: 'NEXT IN QUEUE',
         swipe: 'SWIPE →',
         end_queue: '✦ End of queue · Esc to feed ✦',
@@ -2208,6 +2318,8 @@
         end_msg: 'That\'s the whole drop this time · scroll up to explore categories',
         back_top: '↑ BACK TO TOP',
         cat_all: 'All',
+        footer_explore: 'EXPLORE',
+        footer_explore_all: 'All Categories',
         next_queue: 'NEXT IN QUEUE',
         swipe: 'SWIPE →',
         end_queue: '✦ End of queue · Esc to feed ✦',
@@ -2277,6 +2389,7 @@
       if (sel) sel.value = currentLang;
       renderHero();
       renderCategoryChips();
+      renderFooterExplore();
       updateSavedBadge();
       applyFilters();
       setupKeyboardShortcuts();
@@ -2332,11 +2445,36 @@
         btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat')));
       });
     }
+    // Footer "Jelajah" — identik dengan tombol kategori (Semua + tiap kategori).
+    // Klik memfilter feed seperti menekan chip, dan ikut berbahasa.
+    function renderFooterExplore() {
+      const ul = document.getElementById('footerExploreList');
+      if (!ul) return;
+      const categories = [ui('cat_all'), ...new Set(allArticles.map(a => a.category))];
+      ul.innerHTML = categories.map(cat => {
+        const isAll = cat === ui('cat_all');
+        const label = isAll ? ui('footer_explore_all') : cat;
+        const isActive = cat === activeCategory && !showSavedOnly;
+        return `<li>
+          <a href="#" data-cat="${escapeHtml(cat)}" role="button"
+             class="inline-flex items-center gap-1.5 transition-colors ${isActive ? 'text-lime-400' : 'hover:text-lime-400'}">
+            <span aria-hidden="true">${isActive ? '●' : '→'}</span> ${escapeHtml(label)}
+          </a>
+        </li>`;
+      }).join('');
+      ul.querySelectorAll('a[data-cat]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          selectCategory(a.getAttribute('data-cat'));
+        });
+      });
+    }
     function selectCategory(cat) {
       activeCategory = cat;
       showSavedOnly = false;
       updateSavedButtonVisual();
       renderCategoryChips();
+      renderFooterExplore();
       applyFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2344,6 +2482,7 @@
       showSavedOnly = !showSavedOnly;
       updateSavedButtonVisual();
       renderCategoryChips();
+      renderFooterExplore();
       applyFilters();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -2367,6 +2506,7 @@
     function resetHome() {
       activeCategory = ui('cat_all'); showSavedOnly = false;
       clearSearch(); updateSavedButtonVisual(); renderCategoryChips();
+      renderFooterExplore();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2706,6 +2846,7 @@
       applyData();
       renderHero();
       renderCategoryChips();
+      renderFooterExplore();
       // If reader is open, re-render it with translated slides
       const overlay = document.getElementById('readerOverlay');
       if (!overlay.classList.contains('hidden')) {
