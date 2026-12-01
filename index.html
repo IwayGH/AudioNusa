@@ -430,16 +430,8 @@
           <div class="relative">
             <select id="langSelect" onchange="changeLanguage(this.value)"
               class="w-full appearance-none px-3 py-2 pr-9 text-xs font-mono bg-ink-850 border-2 border-ink-700 focus:outline-none focus:border-lime-400 text-paper cursor-pointer rounded-none">
-              <option value="id">🇮🇩  Indonesia</option>
+              <option value="id">🇮🇩  Bahasa Indonesia</option>
               <option value="en">🇬🇧  English</option>
-              <option value="ms">🇲🇾  Melayu</option>
-              <option value="ja">🇯🇵  日本語</option>
-              <option value="ko">🇰🇷  한국어</option>
-              <option value="zh">🇨🇳  中文</option>
-              <option value="th">🇹🇭  ไทย</option>
-              <option value="es">🇪🇸  Español</option>
-              <option value="de">🇩🇪  Deutsch</option>
-              <option value="fr">🇫🇷  Français</option>
             </select>
             <svg class="w-4 h-4 text-lime-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
@@ -697,20 +689,273 @@
       }
     ];
 
+    // 1b. ENGLISH TRANSLATIONS (parallel to BASE_ARTICLES, keyed by id)
+    const ARTICLES_EN = {
+      'an-1': {
+        category: 'Tradition & Ethnic',
+        readTime: '5 min read',
+        title: 'Low-Frequency Gamelan: Returning to the Roots of Bronze Resonance',
+        caption: 'A Javanese gamelan ensemble that relies on sub-frequency vibration rather than high melody for deep meditation.',
+        takeaways: [
+          'The saron demung and kenong japuh produce fundamentals below 80 Hz that are felt in the chest cavity.',
+          'The slow Irama Lanang tempo is used as neurological therapy for chronic-stress patients in Solo.',
+          'The pelog nem bem tuning differs by 7 cents from the Western A=440 Hz standard, creating a floating sensation.'
+        ],
+        content: [
+          'Gamelan has long been known to the world through its shimmering metallic tone colors and interlocking rhythms. Yet a handful of contemporary artists now draw attention to a dimension often overlooked: the sub-audible resonance that pulses beneath every strike.',
+          'In a recording studio amid the rice fields of Sleman, a saron player sits cross-legged for four hours striking a single note. The goal is not melody but to build an acoustic pressure field that makes the room\'s air seem to throb. Listeners report a warm sensation in the chest bone.',
+          'This approach is not merely aesthetic. Research with a traditional-music institute shows that 30 minutes of exposure to low-frequency gamelan significantly lowers salivary cortisol compared to synthetic ambient music.'
+        ]
+      },
+      'an-2': {
+        category: 'Indie & Local',
+        readTime: '4 min read',
+        title: 'Indonesian Lo-Fi: The Bedroom-Producer Wave After the Pandemic',
+        caption: 'How hundreds of young producers in Bandung and Yogyakarta boarding houses craft a damp-sound aesthetic on a zero budget.',
+        takeaways: [
+          'Most tracks are recorded with a cheap USB DAC and a used gaming headset.',
+          'Sampling dialogue from 90s Indonesian films has become a hallmark for building collective nostalgia.',
+          'The curated "Indonesia Lo-Fi" Spotify playlist boosted local streams by 320% in two years.'
+        ],
+        content: [
+          'Indonesian lo-fi hip hop was born not in a professional studio but in a second-floor boarding-house bedroom near campus. An aging laptop, a 25-key MIDI controller, and a small speaker were enough to produce a release played millions of times.',
+          'What makes it sound "Indonesian"? Besides the use of time-stretched gamelan and kendang samples, young producers drop in tropical rain, birdsong, and even dialogue from Warkop DKI films. The result: a texture that feels damp and familiar.',
+          'This community openly shares presets, sample packs, and even DAW projects on Discord. There is no chart competition — only cross-city collaboration that births a compilation release every month.'
+        ]
+      },
+      'an-3': {
+        category: 'Tradition & Ethnic',
+        readTime: '6 min read',
+        title: 'Contemporary Sinden: Traditional Vocals Meet Granular Synthesis',
+        caption: 'A collaboration between pesindenan singers and electronic-music producers that dissects vocals down to the grain level.',
+        takeaways: [
+          'Sindhen cengkok is broken into thousands of 20-50 millisecond grains and scattered stereophonically.',
+          'The singer still performs live directly; electronics only expand the acoustic space.',
+          'The recording was staged in an old European church because its natural reverb suits the granular texture.'
+        ],
+        content: [
+          'The pesindenan voice carries a complex cengkok vibration — melismatic, oscillating, and full of ornamentation. When recorded and processed through a granular synth, a single voice can transform into a thick pad lasting minutes.',
+          'What is interesting is not the technology but the philosophy of the encounter. The singer is not turned into a passive sample; they sing live on stage while the producer manipulates the vocal just uttered. Two layers of time meet in the same space.',
+          'Audiences used to pure gamelan concerts are initially startled. Yet by the fifth minute, many admit losing the boundary between human and machine sound — an aesthetic experience the composer calls a "post-human ritual".'
+        ]
+      },
+      'an-4': {
+        category: 'Format & Physical',
+        readTime: '5 min read',
+        title: 'The Vinyl Revival in Jakarta: Small Shops That Refuse Streaming',
+        caption: 'Three independent vinyl boutiques in Kemang and Cikini that survive amid the dominance of digital platforms.',
+        takeaways: [
+          'Vinyl sales in Indonesia rise 18% a year even though total volume remains small compared to CDs.',
+          'These shops double as social spaces: buyers chat for 40 minutes before deciding on a single record.',
+          'Local pressing exists at only one factory in Bandung, with a limited capacity of 500 copies a day.'
+        ],
+        content: [
+          'Amid streaming dominance, the vinyl revival sounds like an anecdote. Yet sales data shows a consistent trend: young people who grew up with Spotify actually seek a physical medium as a complement, not a replacement.',
+          'Independent vinyl shops are not mere retail. They curate shelves by mood — a "Jakarta rain" wall, a "Saturday night" rack, a "Nusantara krautrock" corner. This browsing experience is what recommendation algorithms cannot replicate.',
+          'The biggest challenge is supply. There is only one pressing plant in Bandung, with a three-month queue. Many indie releases end up pressed in Europe and shipped back to Jakarta — an irony of the supply chain for a genre that celebrates locality.'
+        ]
+      },
+      'an-5': {
+        category: 'Field Recording',
+        readTime: '7 min read',
+        title: 'The Kalimantan Forest as Orchestra: A 72-Hour Ambient Adventure',
+        caption: 'A sound artist records the soundscape of a tropical rainforest with a high-precision binaural microphone array.',
+        takeaways: [
+          'Recording used a binaural dummy head to capture sound-source direction accurately.',
+          'A dawn-chorus pattern was found starting at 04:42 and ending exactly at sunrise.',
+          'The audio was released as a 4-side vinyl album with QR codes showing GPS coordinates per track.'
+        ],
+        content: [
+          'The tropical rainforest is one of the densest soundscapes on the planet. By day, the average decibel level can match a city street — except the source is thousands of species overlapping in frequency niches.',
+          'For 72 hours, a sound artist pitched a tent in a conservation area of Central Kalimantan. No musicians, no instruments. Only a binaural dummy head with Sennheiser microphones, a Zoom F6 recorder, and a solar battery.',
+          'The result is not "nature recording" in the sense of relaxing ambient. It is an acoustic document showing how an ecosystem speaks: insect chorus, bird rhythm, rain on the canopy, and the roar of a subterranean river. The resulting album became a reference for bioacoustics researchers across three continents.'
+        ]
+      },
+      'an-6': {
+        category: 'Indie & Local',
+        readTime: '4 min read',
+        title: 'Bali Indie Surf Rock: A Reverb Wave Crossing the Beach',
+        caption: 'A small scene of Bali guitarists blending classic surf-rock twang with gamelan rhythms and Balinese-language songs.',
+        takeaways: [
+          'The use of an analog spring-reverb tank gives the wet character typical of surf since the 1960s.',
+          'Bilingual Balinese-Indonesian lyrics strengthen identity without losing market reach.',
+          'Monthly concerts on Canggu beach during the full moon have become a cross-tourist-local ritual.'
+        ],
+        content: [
+          'Surf rock is synonymous with 1960s California, yet the Bali coastline gives the genre a new home. The twang of a Fender Jaguar drenched in reverb meets lyrics about the Kuta coast, the Melasti ceremony, and Padang-Padang waves.',
+          'What sets it apart from the Western version is the rhythmic structure. Some bands slip gamelan seming and polos beat patterns behind the guitar riffs, creating a groove that fits no single category.',
+          'This scene does not chase major labels. They release limited cassettes and vinyl, sell at beach concerts, and build a loyal fanbase by word of mouth. For them, music is an extension of the rhythm of coastal life.'
+        ]
+      },
+      'an-7': {
+        category: 'Tradition & Ethnic',
+        readTime: '5 min read',
+        title: 'Modern Kulintang of Sulawesi: Polyrhythm That Defies the Metronome',
+        caption: 'Young Central Sulawesi musicians restoring the kulintang ensemble with a contemporary-composition approach.',
+        takeaways: [
+          'Kulintang consists of 8 small gongs laid out as melody with 5 large gongs as ostinato bass.',
+          'The rhythmic pattern uses a 16-beat cycle system that does not align with Western meter.',
+          'Contemporary performances add two players to create layered polyrhythmic texture.'
+        ],
+        content: [
+          'Kulintang is one of the oldest gong ensembles in the archipelago, with close relatives in Mindanao and Brunei. In Central Sulawesi, the tradition nearly went extinct in the 1980s before being revived by the younger generation two decades ago.',
+          'What is interesting about kulintang is its conception of time. There is no "beat 1" in the popular sense. What exists is a cycle — one round of 16 beats that repeats, and the lead player marks emphasis differently in each iteration.',
+          'Contemporary composers from this scene now write pieces for two kulintang sets at once, creating polyrhythms impossible for one person to play. The result is a layered texture that sounds like the minimalism of Steve Reich — but with far older roots.'
+        ]
+      },
+      'an-8': {
+        category: 'Field Recording',
+        readTime: '6 min read',
+        title: 'Beringharjo Market at Five in the Morning: A Lost Soundscape Archive',
+        caption: 'An audio-documentation project of a traditional Yogyakarta market before revitalization reshapes its acoustic landscape.',
+        takeaways: [
+          'Recording ran daily for 30 days from 04:30 to 06:30 with shotgun and binaural microphones.',
+          '47 characteristic sounds were identified, including the rhythm of haggling and the clink of mechanical scales.',
+          'The archive was released open-access as a reference for ethnomusicology and film sound design.'
+        ],
+        content: [
+          'The traditional archipelago market is a complex acoustic architecture. Each alley has a different resonance character: the textile alley absorbs, the ceramic alley reflects, the spice alley adds texture of smell as well as sound.',
+          'Before a total revitalization reshaped Beringharjo, an ethnomusicology team recorded it systematically. The goal was not aesthetic but archival — documenting a soundscape that would never be heard again in its original form.',
+          'The findings were surprising: a pattern of musicality emerged unintentionally. The rhythm of haggling among vendors had a consistent tempo, the clink of scales created an ostinato, and the calls of buyers formed a choral pattern. The market, it turns out, was a composition.'
+        ]
+      },
+      'an-9': {
+        category: 'Industry & Business',
+        readTime: '5 min read',
+        title: 'Dangdut Koplo 2026: Fast BPM and TikTok Algorithm Domination',
+        caption: 'How a genre once dismissed as "kampungan" became Indonesia\'s most efficient streaming engine.',
+        takeaways: [
+          'Average BPM rose from 95 (1990s era) to 145 in the modern koplo subgenre.',
+          'The 15-second hook is engineered specifically for the short-video format of TikTok and Reels.',
+          'Dangdut streaming royalties surpassed Indonesian pop for the first time in Q1 2026.'
+        ],
+        content: [
+          'Dangdut koplo used to be the music of the village stage. Today it is one of Indonesia\'s most consumptive streaming categories. The transformation did not happen in the studio — it happened in the algorithm.',
+          'Modern koplo producers understand with precision that the 15-second hook at the start of a song decides its fate on TikTok. The kendang drop that once came in the second minute now arrives at second 3. Tempo is raised, structure is flattened, and the refrain is made loopable.',
+          'The result: koplo songs dominate trending audio, with millions of pieces of user-generated content feeding the virality. A genre once dismissed is now the royalty-economy backbone for thousands of regional musicians previously unserved by platforms.'
+        ]
+      },
+      'an-10': {
+        category: 'Culture & Society',
+        readTime: '6 min read',
+        title: 'Contemporary Wayang & Sound Design: When the Dalang Becomes a Composer',
+        caption: 'An experimental wayang group integrating cinematic sound design into the traditional performance.',
+        takeaways: [
+          'Suket and kepyak are fitted with contact microphones to produce electronic grain texture.',
+          'The performance score is arranged in real time by the dalang via foot-controller and sampler.',
+          'A non-stop 6-hour duration is preserved to keep the traditional narrative structure.'
+        ],
+        content: [
+          'Wayang kulit is total opera: music, narrative, visual, and ritual in one whole. An experimental group in Yogyakarta now adds a new layer: cinematic sound design triggered live by the dalang.',
+          'The innovation is not to replace the gamelan instruments. Instead, the traditional instruments are extended. The suket (the leather piece that controls movement) is fitted with a contact microphone so its friction becomes grain texture. The kepyak (the metal plate on the ki branch) triggers atmospheric pad samples.',
+          'The result is a performance that sounds as if it has a film score — yet fully live, fully improvised, and fully bound to a 6-hour structure that cannot be trimmed. Audiences used to classical wayang find a new dimension; audiences who have never seen wayang find a contemporary entry point.'
+        ]
+      }
+    };
+
+    // 1c. UI STRINGS per language
+    const UI_STRINGS = {
+      id: {
+        html_lang: 'id',
+        search_ph: 'Cari keyword di artikel — gamelan, punk, lo-fi, vinil…',
+        saved: 'Saved',
+        stream: 'STREAM ARTIKEL',
+        now_streaming: 'Now Streaming',
+        terkini: 'TERKINI',
+        end_feed: '★ End Of Feed',
+        end_count: '✦ 10 Artikel',
+        end_msg: 'Itu saja drop kali ini · scroll ke atas untuk eksplorasi kategori',
+        back_top: '↑ KEMBALI KE ATAS',
+        cat_all: 'Semua',
+        next_queue: 'NEXT IN QUEUE',
+        swipe: 'SWIPE →',
+        end_queue: '✦ End of queue · Esc to feed ✦',
+        key_takeaways: 'KEY TAKEAWAYS',
+        save_btn: 'SAVE',
+        saved_btn: 'SAVED',
+        feed_back: '← Feed',
+        lang_note: 'Pilihan tersimpan di perangkat ini.',
+        onair: 'on air · 24/7'
+      },
+      en: {
+        html_lang: 'en',
+        search_ph: 'Search keywords in articles — gamelan, punk, lo-fi, vinyl…',
+        saved: 'Saved',
+        stream: 'STREAM ARTICLE',
+        now_streaming: 'Now Streaming',
+        terkini: 'LATEST',
+        end_feed: '★ End Of Feed',
+        end_count: '✦ 10 Articles',
+        end_msg: 'That\'s the whole drop this time · scroll up to explore categories',
+        back_top: '↑ BACK TO TOP',
+        cat_all: 'All',
+        next_queue: 'NEXT IN QUEUE',
+        swipe: 'SWIPE →',
+        end_queue: '✦ End of queue · Esc to feed ✦',
+        key_takeaways: 'KEY TAKEAWAYS',
+        save_btn: 'SAVE',
+        saved_btn: 'SAVED',
+        feed_back: '← Feed',
+        lang_note: 'Choice saved on this device.',
+        onair: 'on air · 24/7'
+      }
+    };
+
     // 2. STATE
-    let allArticles = [...BASE_ARTICLES];
-    let filteredArticles = [...allArticles];
-    let activeCategory = 'Semua';
+    let currentLang = localStorage.getItem('audionusa_lang') || 'id';
+    let allArticles = [];      // populated by buildArticles()
+    let filteredArticles = [];
+    let activeCategory = null; // will be set to "Semua"/"All" after build
     let searchQuery = '';
     let showSavedOnly = false;
     let savedIds = JSON.parse(localStorage.getItem('audionusa_saved') || '[]');
     let lastReadArticleId = localStorage.getItem('audionusa_last') || null;
     let currentSlideIndex = 0;
-    let heroArticleId = BASE_ARTICLES[0].id;
+    let heroArticleId = 'an-1';
+
+    // Build article objects in the currently-selected language
+    function buildArticles(lang) {
+      const t = UI_STRINGS[lang] || UI_STRINGS.id;
+      return BASE_ARTICLES.map(art => {
+        const en = ARTICLES_EN[art.id] || {};
+        const useEn = lang === 'en';
+        return {
+          id: art.id,
+          image: art.image,
+          aspect: art.aspect,
+          author: art.author,
+          date: art.date,
+          category: useEn ? (en.category || art.category) : art.category,
+          readTime: useEn ? (en.readTime || art.readTime) : art.readTime,
+          title: useEn ? (en.title || art.title) : art.title,
+          caption: useEn ? (en.caption || art.caption) : art.caption,
+          takeaways: useEn ? (en.takeaways || art.takeaways) : art.takeaways,
+          content: useEn ? (en.content || art.content) : art.content
+        };
+      });
+    }
+    function ui(key) { return (UI_STRINGS[currentLang] || UI_STRINGS.id)[key]; }
+    function applyData() {
+      allArticles = buildArticles(currentLang);
+      heroArticleId = allArticles[0].id;
+      // activeCategory: normalize the "All" label when switching languages
+      const allLabel = ui('cat_all');
+      if (activeCategory === null || activeCategory === 'Semua' || activeCategory === 'All') {
+        activeCategory = allLabel;
+      } else {
+        // keep category selection across languages by matching index? simpler: reset to All
+        activeCategory = allLabel;
+      }
+    }
 
     // 3. INIT
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      applyData();
+      document.documentElement.lang = ui('html_lang');
+      // sync language dropdown to stored value
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = currentLang;
       renderHero();
       renderCategoryChips();
       updateSavedBadge();
@@ -732,12 +977,17 @@
 
     // 4. HERO
     function renderHero() {
-      const art = BASE_ARTICLES.find(a => a.id === heroArticleId) || BASE_ARTICLES[0];
+      const art = allArticles.find(a => a.id === heroArticleId) || allArticles[0];
       document.getElementById('heroImg').src = art.image;
       document.getElementById('heroCat').textContent = art.category;
       document.getElementById('heroTitle').textContent = art.title;
       document.getElementById('heroCaption').textContent = art.caption;
       document.getElementById('heroMeta').textContent = `${art.author} · ${art.date} · ${art.readTime}`;
+      // STREAM button label
+      const heroBtn = document.querySelector('#heroFeature button[onclick="openHero()"]');
+      if (heroBtn) {
+        heroBtn.innerHTML = `<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> ${ui('stream')}`;
+      }
     }
     function openHero() {
       let idx = filteredArticles.findIndex(a => a.id === heroArticleId);
@@ -747,7 +997,7 @@
 
     // 5. CATEGORY + SEARCH
     function renderCategoryChips() {
-      const categories = ['Semua', ...new Set(BASE_ARTICLES.map(a => a.category))];
+      const categories = [ui('cat_all'), ...new Set(allArticles.map(a => a.category))];
       const container = document.getElementById('categoryChips');
       container.innerHTML = categories.map(cat => {
         const isActive = cat === activeCategory && !showSavedOnly;
@@ -796,16 +1046,17 @@
       clearSearchBtn.classList.add('hidden'); applyFilters();
     }
     function resetHome() {
-      activeCategory = 'Semua'; showSavedOnly = false;
+      activeCategory = ui('cat_all'); showSavedOnly = false;
       clearSearch(); updateSavedButtonVisual(); renderCategoryChips();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function applyFilters() {
       const q = searchQuery.toLowerCase();
+      const allLabel = ui('cat_all');
       filteredArticles = allArticles.filter(art => {
         if (showSavedOnly && !savedIds.includes(art.id)) return false;
-        if (!showSavedOnly && activeCategory !== 'Semua' && art.category !== activeCategory) return false;
+        if (!showSavedOnly && activeCategory !== allLabel && art.category !== activeCategory) return false;
         if (!q) return true;
         const corpus = [art.title, art.caption, art.category, art.author, ...art.takeaways, ...art.content].join(' ').toLowerCase();
         return corpus.includes(q);
@@ -816,21 +1067,40 @@
     function updateStatusText() {
       const el = document.getElementById('statusText');
       const loader = document.getElementById('infiniteLoader');
+      const allLabel = ui('cat_all');
       if (searchQuery) {
-        el.innerHTML = `Ditemukan <span class="text-lime-400 font-bold">${filteredArticles.length}</span> untuk "<span class="text-hot-500">${escapeHtml(searchQuery)}</span>"`;
+        el.innerHTML = currentLang === 'id'
+          ? `Ditemukan <span class="text-lime-400 font-bold">${filteredArticles.length}</span> untuk "<span class="text-hot-500">${escapeHtml(searchQuery)}</span>"`
+          : `Found <span class="text-lime-400 font-bold">${filteredArticles.length}</span> for "<span class="text-hot-500">${escapeHtml(searchQuery)}</span>"`;
       } else if (showSavedOnly) {
-        el.innerHTML = `<span class="text-lime-400 font-bold">${filteredArticles.length}</span> tersimpan`;
+        el.innerHTML = currentLang === 'id'
+          ? `<span class="text-lime-400 font-bold">${filteredArticles.length}</span> tersimpan`
+          : `<span class="text-lime-400 font-bold">${filteredArticles.length}</span> saved`;
       } else {
-        el.innerHTML = activeCategory === 'Semua'
-          ? `Semua · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`
-          : `${escapeHtml(activeCategory)} · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`;
+        const allWord = currentLang === 'id' ? 'Semua' : 'All';
+        const artWord = currentLang === 'id' ? 'artikel' : 'articles';
+        el.innerHTML = activeCategory === allLabel
+          ? `${allWord} · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> ${artWord}`
+          : `${escapeHtml(activeCategory)} · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> ${artWord}`;
       }
-      // "End of feed" hanya tampil di tampilan Semua (tanpa search/saved/kategori filter)
-      if (searchQuery || showSavedOnly || activeCategory !== 'Semua') {
+      // "End of feed" hanya tampil di tampilan All (tanpa search/saved/kategori filter)
+      if (searchQuery || showSavedOnly || activeCategory !== allLabel) {
         loader.classList.add('hidden');
       } else {
         loader.classList.remove('hidden');
+        updateEndOfFeedLabels();
       }
+    }
+    function updateEndOfFeedLabels() {
+      const loader = document.getElementById('infiniteLoader');
+      if (!loader) return;
+      const stickers = loader.querySelectorAll('.sticker');
+      if (stickers[0]) stickers[0].textContent = ui('end_feed');
+      if (stickers[1]) stickers[1].textContent = ui('end_count');
+      const msg = loader.querySelector('.text-\\[10px\\].font-mono.uppercase.tracking-\\[0\\.3em\\]');
+      if (msg) msg.textContent = ui('end_msg');
+      const btn = loader.querySelector('button');
+      if (btn) btn.textContent = ui('back_top');
     }
 
     // 6. MASONRY
@@ -859,7 +1129,7 @@
               <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
                 <span class="display text-[10px] bg-lime-400 text-ink-950 px-2.5 py-1 border-2 border-ink-950 flex items-center gap-1">
                   <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  BACA
+                  ${currentLang === 'id' ? 'BACA' : 'READ'}
                 </span>
               </div>
             </div>
@@ -894,7 +1164,7 @@
             <div class="max-w-3xl mx-auto pb-24">
               <div class="mb-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest border-b-2 border-ink-800 pb-3">
                 <span class="text-lime-400 font-bold">${escapeHtml(art.category)}</span>
-                <span class="flex items-center gap-1.5 text-zinc-500"><span class="eq"><span></span><span></span><span></span><span></span></span> SWIPE →</span>
+                <span class="flex items-center gap-1.5 text-zinc-500"><span class="eq"><span></span><span></span><span></span><span></span></span> ${ui('swipe')}</span>
               </div>
               <h1 class="display text-3xl sm:text-4xl md:text-5xl text-paper mb-4">${highlightText(art.title, searchQuery)}</h1>
               <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-6 font-serif">${highlightText(art.caption, searchQuery)}</p>
@@ -907,7 +1177,7 @@
                   <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-lime-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
                   </svg>
-                  <span>${isSaved ? 'SAVED' : 'SAVE'}</span>
+                  <span>${isSaved ? ui('saved_btn') : ui('save_btn')}</span>
                 </button>
               </div>
               <figure class="mb-8 relative">
@@ -916,7 +1186,7 @@
               <div class="mb-8 p-5 sm:p-6 border-2 border-lime-400 bg-lime-400/5" style="box-shadow:5px 5px 0 #FF2D2D;">
                 <div class="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-lime-400 mb-3">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                  <span>KEY TAKEAWAYS</span>
+                  <span>${ui('key_takeaways')}</span>
                 </div>
                 <ul class="space-y-2.5 text-sm sm:text-base text-zinc-200">
                   ${art.takeaways.map(p => `<li class="flex items-start gap-2.5"><span class="text-lime-400 font-bold mt-0.5">▸</span><span>${highlightText(p, searchQuery)}</span></li>`).join('')}
@@ -928,15 +1198,15 @@
               ${idx < filteredArticles.length - 1 ? `
                 <div class="mt-12 pt-6 border-t-2 border-ink-800 flex items-center justify-between gap-4">
                   <div class="min-w-0">
-                    <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">NEXT IN QUEUE</span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">${ui('next_queue')}</span>
                     <span class="display text-sm text-paper truncate block max-w-[220px] sm:max-w-md">${escapeHtml(filteredArticles[idx + 1].title)}</span>
                   </div>
                   <button onclick="navigateSlide(1)" class="shrink-0 display text-[11px] bg-lime-400 text-ink-950 px-4 py-2.5 border-2 border-ink-950 hover:bg-hot-500 hover:text-white" style="box-shadow:3px 3px 0 #070708;">
-                    SWIPE →
+                    ${ui('swipe')}
                   </button>
                 </div>` : `
                 <div class="mt-12 pt-6 border-t-2 border-ink-800 text-center text-[10px] font-mono uppercase tracking-widest text-zinc-500">
-                  ✦ End of queue · Esc to feed ✦
+                  ${ui('end_queue')}
                 </div>`}
             </div>
           </section>`;
@@ -1085,53 +1355,46 @@
       setTimeout(() => { btn.textContent = orig; input.value = ''; }, 2200);
     }
 
-    // Language: persist + translate core UI strings
-    const LANG_LABELS = {
-      id: { nav_now_streaming:'Now Streaming', nav_terkini:'TERKINI', search_ph:'Cari keyword di artikel — gamelan, punk, lo-fi, vinil…', saved:'Saved', stream:'STREAM ARTIKEL', footer_onair:'on air · 24/7', lang_label:'Pilihan tersimpan di perangkat ini.' },
-      en: { nav_now_streaming:'Now Streaming', nav_terkini:'LATEST', search_ph:'Search keywords in articles — gamelan, punk, lo-fi, vinyl…', saved:'Saved', stream:'STREAM ARTICLE', footer_onair:'on air · 24/7', lang_label:'Choice saved on this device.' },
-      ms: { nav_now_streaming:'Sedang Distrim', nav_terkini:'TERKINI', search_ph:'Cari kata kunci dalam artikel — gamelan, punk, lo-fi, vinil…', saved:'Simpan', stream:'STRIM ARTIKEL', footer_onair:'siaran · 24/7', lang_label:'Pilihan disimpan di peranti ini.' },
-      ja: { nav_now_streaming:'配信中', nav_terkini:'最新', search_ph:'記事内のキーワードを検索 — ガムラン、パンク、ローファイ、ビニール…', saved:'保存', stream:'記事を再生', footer_onair:'オンエア · 24/7', lang_label:'選択はこの端末に保存されます。' },
-      ko: { nav_now_streaming:'스트리밍 중', nav_terkini:'최신', search_ph:'기사 내 키워드 검색 — 가믈란, 펑크, 로파이, 비닐…', saved:'저장', stream:'기사 재생', footer_onair:'온에어 · 24/7', lang_label:'선택이 이 기기에 저장됩니다.' },
-      zh: { nav_now_streaming:'正在播放', nav_terkini:'最新', search_ph:'搜索文章关键词 — 甘美兰、朋克、低保真、黑胶…', saved:'收藏', stream:'播放文章', footer_onair:'直播 · 24/7', lang_label:'选择已保存在此设备。' },
-      th: { nav_now_streaming:'กำลังเล่น', nav_terkini:'ล่าสุด', search_ph:'ค้นหาคำสำคัญในบทความ — กาเมลัน, พังก์, โลไฟ, ไวนิล…', saved:'บันทึก', stream:'เล่นบทความ', footer_onair:'ออนแอร์ · 24/7', lang_label:'บันทึกการเลือกในอุปกรณ์นี้' },
-      es: { nav_now_streaming:'En emisión', nav_terkini:'LO ÚLTIMO', search_ph:'Buscar palabras clave en artículos — gamelán, punk, lo-fi, vinilo…', saved:'Guardar', stream:'REPRODUCIR ARTÍCULO', footer_onair:'al aire · 24/7', lang_label:'Elección guardada en este dispositivo.' },
-      de: { nav_now_streaming:'Läuft', nav_terkini:'AKTUELL', search_ph:'Stichwörter in Artikeln suchen — Gamelan, Punk, Lo-Fi, Vinyl…', saved:'Speichern', stream:'ARTIKEL SPIELEN', footer_onair:'on air · 24/7', lang_label:'Auswahl auf diesem Gerät gespeichert.' },
-      fr: { nav_now_streaming:'En lecture', nav_terkini:'DERNIÈREMENT', search_ph:'Rechercher des mots-clés dans les articles — gamelan, punk, lo-fi, vinyle…', saved:'Sauver', stream:'LIRE L’ARTICLE', footer_onair:'en antenne · 24/7', lang_label:'Choix enregistré sur cet appareil.' }
-    };
+    // Language: persist + rebuild ALL article data + re-render everything
     function applyLanguage(code) {
-      const t = LANG_LABELS[code] || LANG_LABELS.id;
-      document.documentElement.lang = code;
+      const t = UI_STRINGS[code] || UI_STRINGS.id;
+      document.documentElement.lang = t.html_lang;
+      document.documentElement.setAttribute('data-lang', code);
+      // Static UI labels in the header/footer HTML
       const ph = document.getElementById('searchInput');
       if (ph) ph.placeholder = t.search_ph;
       const sb = document.querySelector('#bookmarkFilterBtn .hidden.md\\:inline');
       if (sb) sb.textContent = t.saved;
-      const heroBtn = document.querySelector('#heroFeature button[onclick="openHero()"]');
-      if (heroBtn) {
-        const span = heroBtn.querySelector('span:last-child') || heroBtn.lastChild;
-        // Rebuild button text safely
-        heroBtn.innerHTML = heroBtn.innerHTML.replace(/STREAM ARTIKEL|STREAM ARTICLE|STRIM ARTIKEL|記事を再生|기사 재생|播放文章|เล่นบทความ|REPRODUCIR ARTÍCULO|ARTIKEL SPIELEN|LIRE L.article/i, t.stream);
-      }
       const navTerkini = document.querySelector('main h2.display');
-      if (navTerkini && navTerkini.textContent.trim() === 'TERKINI') navTerkini.textContent = t.nav_terkini;
+      if (navTerkini) navTerkini.textContent = t.terkini;
       const navNs = document.querySelector('main .text-\\[10px\\].font-mono.uppercase.tracking-\\[0\\.3em\\]');
-      if (navNs) navNs.textContent = t.nav_now_streaming;
-      const onair = document.querySelector('footer .eq + span, footer span:last-child');
-      const onairEl = document.evaluate("//footer//span[contains(text(),'on air') or contains(text(),'siaran') or contains(text(),'配信') or contains(text(),'온에어') or contains(text(),'直播') or contains(text(),'ออนแอร์') or contains(text(),'al aire') or contains(text(),'en antenne')]", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
-      if (onairEl) onairEl.textContent = t.footer_onair;
+      if (navNs) navNs.textContent = t.now_streaming;
       const langNote = document.querySelector('#langSelect').parentElement.nextElementSibling;
-      if (langNote) langNote.textContent = t.lang_label;
-      document.documentElement.setAttribute('data-lang', code);
+      if (langNote) langNote.textContent = t.lang_note;
+      // on-air text in footer sticker row
+      const onairEl = document.querySelector('footer .eq + span');
+      if (onairEl) onairEl.textContent = t.onair;
     }
     function changeLanguage(code) {
       localStorage.setItem('audionusa_lang', code);
+      currentLang = code;
       applyLanguage(code);
+      // Rebuild article data in the new language and re-render everything
+      applyData();
+      renderHero();
+      renderCategoryChips();
+      // If reader is open, re-render it with translated slides
+      const overlay = document.getElementById('readerOverlay');
+      if (!overlay.classList.contains('hidden')) {
+        // rebuild filtered list in new language, then refresh the open reader
+        applyFilters();
+        const wasIdx = currentSlideIndex;
+        openReader(Math.min(wasIdx, filteredArticles.length - 1));
+      } else {
+        applyFilters();
+      }
+      restoreMiniBar();
     }
-    // Restore saved language on load
-    (function() {
-      const saved = localStorage.getItem('audionusa_lang') || 'id';
-      const sel = document.getElementById('langSelect');
-      if (sel) { sel.value = saved; applyLanguage(saved); }
-    })();
   </script>
 </body>
 </html>
