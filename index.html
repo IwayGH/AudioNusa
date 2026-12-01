@@ -325,14 +325,16 @@
       </button>
     </div>
 
-    <div id="infiniteLoader" class="py-10 flex flex-col items-center justify-center gap-2 text-zinc-500">
-      <div class="flex items-end gap-1 h-5">
-        <span class="w-1 h-full bg-lime-400" style="animation:wave 1.1s ease-in-out infinite;"></span>
-        <span class="w-1 h-full bg-hot-500" style="animation:wave 1.1s ease-in-out infinite .15s;"></span>
-        <span class="w-1 h-full bg-lime-400" style="animation:wave 1.1s ease-in-out infinite .3s;"></span>
-        <span class="w-1 h-full bg-hot-500" style="animation:wave 1.1s ease-in-out infinite .45s;"></span>
+    <div id="infiniteLoader" class="py-12 flex flex-col items-center justify-center gap-3 text-zinc-500">
+      <div class="w-full max-w-xs h-px bg-ink-800"></div>
+      <div class="flex items-center gap-2">
+        <span class="sticker -rotate-2 px-2 py-0.5 text-[10px]">★ End Of Feed</span>
+        <span class="sticker sticker-red rotate-1 px-2 py-0.5 text-[10px]">✦ 10 Artikel</span>
       </div>
-      <span class="text-[10px] font-mono uppercase tracking-[0.3em]">Loading next drop…</span>
+      <span class="text-[10px] font-mono uppercase tracking-[0.3em]">Itu saja drop kali ini · scroll ke atas untuk eksplorasi kategori</span>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="display text-[11px] text-lime-400 hover:text-hot-500 transition-colors mt-1">
+        ↑ KEMBALI KE ATAS
+      </button>
     </div>
   </main>
 
@@ -704,8 +706,6 @@
     let savedIds = JSON.parse(localStorage.getItem('audionusa_saved') || '[]');
     let lastReadArticleId = localStorage.getItem('audionusa_last') || null;
     let currentSlideIndex = 0;
-    let isLoadingMore = false;
-    let batchCounter = 1;
     let heroArticleId = BASE_ARTICLES[0].id;
 
     // 3. INIT
@@ -715,7 +715,6 @@
       renderCategoryChips();
       updateSavedBadge();
       applyFilters();
-      setupInfiniteScroll();
       setupKeyboardShortcuts();
       restoreMiniBar();
     });
@@ -819,14 +818,17 @@
       const loader = document.getElementById('infiniteLoader');
       if (searchQuery) {
         el.innerHTML = `Ditemukan <span class="text-lime-400 font-bold">${filteredArticles.length}</span> untuk "<span class="text-hot-500">${escapeHtml(searchQuery)}</span>"`;
-        loader.classList.add('hidden');
       } else if (showSavedOnly) {
         el.innerHTML = `<span class="text-lime-400 font-bold">${filteredArticles.length}</span> tersimpan`;
-        loader.classList.add('hidden');
       } else {
         el.innerHTML = activeCategory === 'Semua'
           ? `Semua · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`
           : `${escapeHtml(activeCategory)} · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`;
+      }
+      // "End of feed" hanya tampil di tampilan Semua (tanpa search/saved/kategori filter)
+      if (searchQuery || showSavedOnly || activeCategory !== 'Semua') {
+        loader.classList.add('hidden');
+      } else {
         loader.classList.remove('hidden');
       }
     }
@@ -878,28 +880,6 @@
             </div>
           </article>`;
       }).join('');
-    }
-
-    // 7. INFINITE SCROLL
-    function setupInfiniteScroll() {
-      const loader = document.getElementById('infiniteLoader');
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !isLoadingMore && !searchQuery && !showSavedOnly) loadMoreArticles();
-      }, { rootMargin: '300px' });
-      observer.observe(loader);
-    }
-    function loadMoreArticles() {
-      isLoadingMore = true;
-      setTimeout(() => {
-        batchCounter++;
-        const next = BASE_ARTICLES.map((item, idx) => ({
-          ...item, id: `${item.id}-vol-${batchCounter}-${idx}`, date: `Edisi #${String(batchCounter).padStart(3,'0')}`
-        }));
-        next.sort(() => Math.random() - 0.5);
-        allArticles = [...allArticles, ...next];
-        applyFilters();
-        isLoadingMore = false;
-      }, 450);
     }
 
     // 8. HORIZONTAL READER
