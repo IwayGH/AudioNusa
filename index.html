@@ -115,6 +115,90 @@
       content:''; position:absolute; inset:0; pointer-events:none; opacity:.06;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
+
+    /* ============================================================
+       LIGHT THEME — Paper Edition (aktif saat .dark dihapus dari <html>)
+       Hero & area di atas gambar gelap tetap terang (overlay dark).
+       ============================================================ */
+    html:not(.dark) body { background:#F2F0E9; color:#070708; }
+
+    /* Header */
+    html:not(.dark) header { background-color: rgba(242,240,233,0.92) !important; }
+    html:not(.dark) header .border-lime-400 { border-color:#D4FF00; }
+
+    /* Search input */
+    html:not(.dark) #searchInput { background:#FFFFFF; border-color:#070708; color:#070708; }
+    html:not(.dark) #searchInput::placeholder { color:#71717A; }
+    html:not(.dark) #searchInput:focus { border-color:#D4FF00; }
+    html:not(.dark) header .text-lime-400 { color:#070708; } /* search icon: lime tak kontras di paper */
+
+    /* Header buttons */
+    html:not(.dark) #bookmarkFilterBtn { border-color:#070708; color:#070708; }
+    html:not(.dark) #bookmarkFilterBtn:hover { border-color:#FF2D2D; color:#FF2D2D; }
+    html:not(.dark) button[onclick="toggleTheme()"] { border-color:#070708; color:#070708; }
+
+    /* Category chips */
+    html:not(.dark) #categoryChips button:not(.chip-active) { border-color:#070708; color:#070708; }
+    html:not(.dark) #categoryChips button:not(.chip-active):hover { border-color:#FF2D2D; color:#FF2D2D; }
+
+    /* Base text flips (kecuali hero yang di atas gambar gelap) */
+    html:not(.dark) main,
+    html:not(.dark) header,
+    html:not(.dark) #readerOverlay,
+    html:not(.dark) #miniNowReading { color:#070708; }
+
+    html:not(.dark) main .text-zinc-200,
+    html:not(.dark) main .text-zinc-300,
+    html:not(.dark) main .text-zinc-400,
+    html:not(.dark) main .text-zinc-500,
+    html:not(.dark) header .text-zinc-400,
+    html:not(.dark) header .text-zinc-500,
+    html:not(.dark) #readerOverlay .text-zinc-200,
+    html:not(.dark) #readerOverlay .text-zinc-300,
+    html:not(.dark) #readerOverlay .text-zinc-400,
+    html:not(.dark) #readerOverlay .text-zinc-500,
+    html:not(.dark) #miniNowReading .text-zinc-400 { color:#52525B; }
+
+    html:not(.dark) main .text-paper,
+    html:not(.dark) #readerOverlay .text-paper,
+    html:not(.dark) #miniNowReading .text-paper { color:#070708; }
+
+    /* Aksen lime sebagai TEKS tak kontras di paper → jadi hot-red */
+    html:not(.dark) main .text-lime-400,
+    html:not(.dark) header .text-lime-400,
+    html:not(.dark) #readerOverlay .text-lime-400,
+    html:not(.dark) #miniNowReading .text-lime-400 { color:#FF2D2D; }
+    /* Tapi brand NUSA & logo box tetap lime (bg lime + teks ink) — bg-lime-400 tak ter-flip */
+
+    /* Equalizer dekoratif: lime tak kelihatan di paper → red */
+    html:not(.dark) .eq span { background:#FF2D2D; }
+
+    /* Masonry card */
+    html:not(.dark) .masonry-item .bg-ink-850 { background:#FFFFFF; }
+    html:not(.dark) .masonry-item .border-ink-700 { border-color:#070708; }
+    html:not(.dark) .masonry-item .border-ink-700.group-hover\:border-lime-400:hover { border-color:#D4FF00; }
+
+    /* Card save button di atas gambar: tetap dark (bg-ink-950) — kontras di gambar */
+    /* (tidak di-flip) */
+
+    /* Reader overlay */
+    html:not(.dark) #readerOverlay { background:#F2F0E9; }
+    html:not(.dark) #readerOverlay > div:first-child { background-color: rgba(242,240,233,0.95) !important; }
+    html:not(.dark) #readerOverlay .border-ink-800 { border-color:#070708; }
+    html:not(.dark) #readerOverlay .border-ink-700 { border-color:#070708; }
+    html:not(.dark) #readerOverlay .bg-ink-950\/95 { background-color: rgba(242,240,233,0.95) !important; }
+    /* Reader key-takeaways box: bg lime/5 → keep (transparan redish ok di paper) */
+    html:not(.dark) #readerOverlay .bg-lime-400\/5 { background-color: rgba(212,255,0,0.12); }
+
+    /* Mini bar */
+    html:not(.dark) #miniNowReading .bg-ink-900 { background:#FFFFFF; }
+    html:not(.dark) #miniNowReading .border-lime-400 { border-color:#D4FF00; }
+
+    /* Infinite loader text */
+    html:not(.dark) #infiniteLoader { color:#71717A; }
+
+    /* Empty state */
+    html:not(.dark) #emptyState .text-zinc-400 { color:#52525B; }
   </style>
 </head>
 <body class="bg-ink-950 text-paper font-sans antialiased selection:bg-lime-400 selection:text-ink-950">
