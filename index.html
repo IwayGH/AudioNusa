@@ -587,16 +587,21 @@
       const container = document.getElementById('categoryChips');
       container.innerHTML = categories.map(cat => {
         const isActive = cat === activeCategory && !showSavedOnly;
+        // Use data attribute + addEventListener (NOT inline onclick) so categories
+        // containing "&" or quotes don't break HTML attribute parsing.
         return `
-          <button onclick="selectCategory(${JSON.stringify(cat)})"
+          <button data-cat="${escapeHtml(cat)}"
             class="px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
               isActive
                 ? 'brand-bg text-white shadow-sm'
                 : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-ink-850 dark:text-zinc-300 dark:hover:bg-ink-800'
             }">
-            ${cat}
+            ${escapeHtml(cat)}
           </button>`;
       }).join('');
+      container.querySelectorAll('button[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat')));
+      });
     }
 
     function selectCategory(cat) {
