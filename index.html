@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AudioNusa — Streaming Artikel Audio & Musik Nusantara</title>
-  <meta name="description" content="AudioNusa adalah platform kurasi artikel seputar audio, musik, dan tradisi bunyi Nusantara. Stream seperti aplikasi musik, baca seperti majalah editorial." />
+  <title>AudioNusa — Loud For Local · Ruang Bersuara</title>
+  <meta name="description" content="AudioNusa: ruang bersuara untuk musik, bunyi, dan perlawanan Nusantara. Stream artikel seperti aplikasi musik, baca seperti zine editorial." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -17,32 +17,30 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             serif: ['Newsreader', 'serif'],
+            display: ['"Archivo Black"', 'sans-serif'],
+            anton: ['Anton', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
             ink: {
-              950: '#08080C',
-              900: '#0E0E15',
-              850: '#14141E',
-              800: '#1B1B28',
-              700: '#262633',
-              600: '#3A3A4A'
+              950: '#070708',
+              900: '#0C0C0F',
+              850: '#131318',
+              800: '#1A1A20',
+              700: '#24242C',
+              600: '#34343F'
             },
-            brand: {
-              50: '#FFF1F6',
-              100: '#FFE4EE',
-              200: '#FECDDC',
-              300: '#FDA4BD',
-              400: '#FB7099',
-              500: '#F43F75',
-              600: '#E11D5C',
-              700: '#BE1249',
-              800: '#9F1243',
-              900: '#871340'
+            paper: '#F2F0E9',
+            lime: {
+              300: '#E8FF6B',
+              400: '#D4FF00',
+              500: '#C7FF1F',
+              600: '#A6D900'
             },
-            grape: {
-              400: '#C084FC',
-              500: '#A855F7',
-              600: '#9333EA'
+            hot: {
+              400: '#FF5555',
+              500: '#FF2D2D',
+              600: '#E51E1E'
             }
           }
         }
@@ -51,291 +49,261 @@
   </script>
   <style>
     html, body { -webkit-tap-highlight-color: transparent; }
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(244,63,117,0.35); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(244,63,117,0.6); }
+    body { background: #070708; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #070708; }
+    ::-webkit-scrollbar-thumb { background: #D4FF00; border-radius: 0; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF2D2D; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Masonry — Unsplash style */
-    .masonry-grid { column-count: 1; column-gap: 1.25rem; }
-    @media (min-width: 640px)  { .masonry-grid { column-count: 2; column-gap: 1.5rem; } }
+    .display { font-family: 'Archivo Black', sans-serif; letter-spacing: -0.02em; line-height: 0.92; }
+
+    .marquee { overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-block; animation: marq 22s linear infinite; }
+    @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .masonry-grid { column-count: 1; column-gap: 1rem; }
+    @media (min-width: 640px)  { .masonry-grid { column-count: 2; column-gap: 1.25rem; } }
     @media (min-width: 1024px) { .masonry-grid { column-count: 3; column-gap: 1.5rem; } }
-    @media (min-width: 1440px) { .masonry-grid { column-count: 4; column-gap: 1.75rem; } }
+    @media (min-width: 1440px) { .masonry-grid { column-count: 4; column-gap: 1.5rem; } }
     .masonry-item { break-inside: avoid; margin-bottom: 1.75rem; }
 
-    /* Horizontal swipe reader */
     .reader-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
+      display: flex; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
     }
-    .reader-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      scroll-snap-align: start;
-      overflow-y: auto;
-    }
-    .reader-slide::-webkit-scrollbar { width: 4px; }
+    .reader-slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; overflow-y: auto; }
 
-    /* Animated waveform logo */
-    .wave-bar { transform-origin: bottom; animation: wave 1.1s ease-in-out infinite; }
-    .wave-bar:nth-child(1) { animation-delay: 0s; }
-    .wave-bar:nth-child(2) { animation-delay: .15s; }
-    .wave-bar:nth-child(3) { animation-delay: .3s; }
-    .wave-bar:nth-child(4) { animation-delay: .45s; }
-    @keyframes wave {
-      0%,100% { transform: scaleY(0.35); }
-      50% { transform: scaleY(1); }
+    .sticker {
+      background: #D4FF00; color: #070708;
+      font-family: 'Archivo Black', sans-serif;
+      text-transform: uppercase; letter-spacing: 0.04em;
+      border: 2px solid #070708;
+      box-shadow: 3px 3px 0 #070708;
     }
+    .sticker-red { background: #FF2D2D; color: #fff; box-shadow: 3px 3px 0 #070708; }
+    .sticker-paper { background: #F2F0E9; color: #070708; box-shadow: 3px 3px 0 #070708; }
 
-    /* Brand gradient text */
-    .brand-gradient {
-      background: linear-gradient(90deg, #F43F75 0%, #A855F7 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .brand-bg { background: linear-gradient(135deg, #F43F75 0%, #A855F7 100%); }
+    .hero-overlay { background: linear-gradient(180deg, rgba(7,7,8,0.1) 0%, rgba(7,7,8,0.35) 45%, rgba(7,7,8,0.92) 100%); }
 
-    /* Search highlight */
-    mark {
-      background-color: #FB7099;
-      color: #fff;
-      padding: 0 3px;
-      border-radius: 3px;
-      font-weight: 600;
-    }
+    mark { background: #D4FF00; color: #070708; padding: 0 3px; font-weight: 800; }
 
-    /* Hero card overlay gradient */
-    .hero-overlay {
-      background: linear-gradient(180deg, rgba(8,8,12,0) 35%, rgba(8,8,12,0.75) 100%);
-    }
+    .fade-up { animation: fadeUp .45s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Smooth fade-in for newly loaded cards */
-    .fade-up { animation: fadeUp .5s ease both; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Line clamp helpers */
     .line-clamp-2 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
     .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
-    /* Equalizer dots in mini bar */
-    .eq { display:inline-flex; gap:2px; align-items:flex-end; height:10px; }
-    .eq span { width:2px; background:#FB7099; border-radius:2px; animation: wave 0.9s ease-in-out infinite; }
+    .eq { display:inline-flex; gap:2px; align-items:flex-end; height:11px; }
+    .eq span { width:2.5px; background:#D4FF00; animation: wave 0.9s ease-in-out infinite; }
     .eq span:nth-child(1){ height:40%; animation-delay:0s; }
     .eq span:nth-child(2){ height:90%; animation-delay:.2s; }
     .eq span:nth-child(3){ height:60%; animation-delay:.4s; }
     .eq span:nth-child(4){ height:80%; animation-delay:.1s; }
+    @keyframes wave { 0%,100%{transform:scaleY(0.35)} 50%{transform:scaleY(1)} }
+
+    .section-rule { border-top: 3px solid #D4FF00; }
+
+    .tape { background: repeating-linear-gradient(45deg, #D4FF00 0 10px, #070708 10px 20px); height: 6px; }
+
+    .chip-active { background:#D4FF00 !important; color:#070708 !important; border-color:#D4FF00 !important; }
+
+    .noise::before {
+      content:''; position:absolute; inset:0; pointer-events:none; opacity:.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
   </style>
 </head>
-<body class="bg-white text-zinc-900 dark:bg-ink-950 dark:text-zinc-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-200">
+<body class="bg-ink-950 text-paper font-sans antialiased selection:bg-lime-400 selection:text-ink-950">
 
-  <!-- ================= TOP NAV (Apple Music / YT Music style) ================= -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-ink-950/85 border-b border-zinc-200 dark:border-ink-800/80">
+  <!-- LOUD MARQUEE STRIP -->
+  <div class="bg-lime-400 text-ink-950 border-b-2 border-ink-950 overflow-hidden">
+    <div class="marquee py-1.5">
+      <div class="marquee-track display text-[11px] sm:text-xs tracking-wider">
+        <span class="px-4">★ LOUD FOR LOCAL</span><span class="px-4">✦ RUANG BERSUARA</span><span class="px-4">★ SUARA PERLAWANAN</span><span class="px-4">✦ NUSANTARA NOISE</span><span class="px-4">★ BUKAN MAINSTREAM</span><span class="px-4">✦ DARI KOSAN KE PANGGUNG</span><span class="px-4">★ LOUD FOR LOCAL</span><span class="px-4">✦ RUANG BERSUARA</span><span class="px-4">★ SUARA PERLAWANAN</span><span class="px-4">✦ NUSANTARA NOISE</span><span class="px-4">★ BUKAN MAINSTREAM</span><span class="px-4">✦ DARI KOSAN KE PANGGUNG</span>
+      </div>
+    </div>
+  </div>
+  <div class="tape"></div>
+
+  <!-- TOP NAV -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-ink-950/90 border-b-2 border-lime-400">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-3">
 
-      <!-- Brand -->
       <div class="flex items-center gap-2.5 shrink-0 cursor-pointer select-none" onclick="resetHome()">
-        <div class="w-9 h-9 rounded-xl brand-bg flex items-center justify-center shadow-lg shadow-brand-500/30">
+        <div class="w-9 h-9 bg-lime-400 border-2 border-paper flex items-center justify-center" style="box-shadow:3px 3px 0 #FF2D2D;">
           <div class="flex items-end gap-[2px] h-4">
-            <span class="wave-bar w-[2.5px] h-full bg-white rounded-sm"></span>
-            <span class="wave-bar w-[2.5px] h-full bg-white rounded-sm"></span>
-            <span class="wave-bar w-[2.5px] h-full bg-white rounded-sm"></span>
-            <span class="wave-bar w-[2.5px] h-full bg-white rounded-sm"></span>
+            <span class="w-[2.5px] h-full bg-ink-950" style="animation:wave 1.1s ease-in-out infinite;"></span>
+            <span class="w-[2.5px] h-full bg-ink-950" style="animation:wave 1.1s ease-in-out infinite .15s;"></span>
+            <span class="w-[2.5px] h-full bg-ink-950" style="animation:wave 1.1s ease-in-out infinite .3s;"></span>
+            <span class="w-[2.5px] h-full bg-ink-950" style="animation:wave 1.1s ease-in-out infinite .45s;"></span>
           </div>
         </div>
-        <div class="hidden xs:block sm:block">
-          <span class="font-extrabold tracking-tight text-base sm:text-lg block leading-none">
-            Audio<span class="brand-gradient">Nusa</span>
-          </span>
-          <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">Article Stream</span>
+        <div class="leading-none">
+          <span class="display text-base sm:text-lg block">AUDIO<span class="text-lime-400">NUSA</span></span>
+          <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.25em] text-zinc-500">Loud · For · Local</span>
         </div>
       </div>
 
-      <!-- Deep Keyword Search -->
       <div class="flex-1 max-w-2xl relative">
         <div class="relative flex items-center">
-          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          <svg class="w-4 h-4 text-lime-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
-          <input
-            type="text"
-            id="searchInput"
-            inputmode="search"
-            enterkeyhint="search"
-            placeholder="Cari kata kunci di judul, ringkasan, atau isi artikel…"
-            class="w-full pl-10 pr-16 sm:pr-20 py-2 text-sm rounded-full bg-zinc-100 dark:bg-ink-850 border border-zinc-200 dark:border-ink-700 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all placeholder:text-zinc-500"
-          />
-          <button
-            id="clearSearchBtn"
-            onclick="clearSearch()"
-            class="hidden absolute right-3 text-xs font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white px-2 py-0.5 rounded-full bg-zinc-200 dark:bg-ink-700"
-          >
+          <input type="text" id="searchInput" inputmode="search" enterkeyhint="search"
+            placeholder="Cari keyword di artikel — gamelan, punk, lo-fi, vinil…"
+            class="w-full pl-10 pr-16 sm:pr-20 py-2 text-sm font-mono bg-ink-850 border-2 border-ink-700 focus:outline-none focus:border-lime-400 transition-all placeholder:text-zinc-500 text-paper rounded-none" />
+          <button id="clearSearchBtn" onclick="clearSearch()"
+            class="hidden absolute right-3 text-[10px] font-bold font-mono uppercase text-ink-950 bg-lime-400 px-2 py-0.5 hover:bg-hot-500 hover:text-white">
             Hapus
           </button>
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          id="bookmarkFilterBtn"
-          onclick="toggleSavedFilter()"
-          title="Artikel Tersimpan"
-          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-full text-xs font-medium border border-zinc-200 dark:border-ink-700 hover:bg-zinc-100 dark:hover:bg-ink-800 transition-colors"
-        >
-          <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+        <button id="bookmarkFilterBtn" onclick="toggleSavedFilter()" title="Artikel Tersimpan"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 text-xs font-bold font-mono uppercase border-2 border-ink-700 hover:border-lime-400 hover:text-lime-400 transition-colors">
+          <svg class="w-4 h-4 text-hot-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
           </svg>
-          <span class="hidden md:inline">Tersimpan</span>
-          <span id="savedCount" class="px-1.5 py-0.5 bg-zinc-200 dark:bg-ink-700 rounded-full text-[11px] font-semibold">0</span>
+          <span class="hidden md:inline">Saved</span>
+          <span id="savedCount" class="px-1.5 py-0.5 bg-lime-400 text-ink-950 text-[11px]">0</span>
         </button>
-
-        <button
-          onclick="toggleTheme()"
-          aria-label="Ganti tema terang/gelap"
-          class="p-2 rounded-full border border-zinc-200 dark:border-ink-700 hover:bg-zinc-100 dark:hover:bg-ink-800 transition-colors"
-        >
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        <button onclick="toggleTheme()" aria-label="Ganti tema"
+          class="p-2 border-2 border-ink-700 hover:border-lime-400 hover:text-lime-400 transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-lime-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
           </svg>
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-ink-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
           </svg>
         </button>
       </div>
     </div>
 
-    <!-- Category chips -->
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-zinc-100 dark:border-ink-900">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-ink-800">
       <div id="categoryChips" class="flex items-center gap-2"></div>
     </div>
   </header>
 
-  <!-- ================= MAIN FEED ================= -->
-  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 pt-5 sm:pt-6 pb-28">
-
-    <!-- Status bar -->
-    <div id="feedStatusBar" class="mb-5 sm:mb-6 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-      <div id="statusText">Menampilkan kurasi artikel audio & musik Nusantara</div>
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="hidden sm:inline">Scroll ke bawah untuk memuat otomatis • Klik kartu untuk membaca & geser kanan</span>
-        <span class="sm:hidden">Klik kartu untuk baca</span>
+  <!-- HERO FEATURE -->
+  <section id="heroFeature" class="relative noise">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 pt-5 sm:pt-8">
+      <div class="relative overflow-hidden border-2 border-lime-400" style="box-shadow: 8px 8px 0 #FF2D2D;">
+        <div class="relative aspect-[16/10] sm:aspect-[16/8] lg:aspect-[16/7]">
+          <img id="heroImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 hero-overlay"></div>
+          <div class="absolute top-3 left-3 sm:top-5 sm:left-5 sticker px-2.5 py-1 text-[10px] sm:text-xs -rotate-2">✦ Featured</div>
+          <div class="absolute top-3 right-3 sm:top-5 sm:right-5 sticker sticker-red px-2.5 py-1 text-[10px] sm:text-xs rotate-2">EDISI #001</div>
+          <div class="absolute inset-0 flex flex-col justify-end p-4 sm:p-8 lg:p-12">
+            <div id="heroCat" class="inline-block self-start sticker sticker-paper px-2 py-0.5 text-[10px] sm:text-xs mb-3"></div>
+            <h1 id="heroTitle" class="display text-2xl sm:text-4xl lg:text-6xl text-paper max-w-3xl"></h1>
+            <p id="heroCaption" class="mt-2 sm:mt-3 text-xs sm:text-base text-zinc-300 max-w-xl line-clamp-2"></p>
+            <div class="mt-4 sm:mt-6 flex flex-wrap items-center gap-3">
+              <button onclick="openHero()" class="display text-xs sm:text-sm bg-lime-400 text-ink-950 px-5 sm:px-7 py-2.5 sm:py-3 border-2 border-ink-950 hover:bg-hot-500 hover:text-white transition-colors flex items-center gap-2" style="box-shadow:4px 4px 0 #070708;">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                STREAM ARTIKEL
+              </button>
+              <span id="heroMeta" class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-400"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Masonry -->
+  <!-- MAIN FEED -->
+  <main class="max-w-[1600px] mx-auto px-3 sm:px-5 pt-8 sm:pt-10 pb-28">
+
+    <div class="flex items-end justify-between gap-4 mb-5 sm:mb-6 section-rule pt-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="eq"><span></span><span></span><span></span><span></span></span>
+          <span class="text-[10px] font-mono uppercase tracking-[0.3em] text-lime-400">Now Streaming</span>
+        </div>
+        <h2 class="display text-2xl sm:text-3xl lg:text-4xl text-paper">TERKINI</h2>
+      </div>
+      <div id="statusText" class="text-[10px] sm:text-xs font-mono uppercase tracking-wider text-zinc-500 text-right"></div>
+    </div>
+
     <div id="masonryGrid" class="masonry-grid"></div>
 
-    <!-- Empty -->
     <div id="emptyState" class="hidden py-24 text-center max-w-md mx-auto">
-      <div class="w-12 h-12 rounded-full bg-zinc-200 dark:bg-ink-800 flex items-center justify-center mx-auto mb-4 text-zinc-500">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-        </svg>
-      </div>
-      <h3 class="text-base font-semibold mb-1">Kata kunci tidak ditemukan</h3>
-      <p class="text-sm text-zinc-500 dark:text-zinc-400 mb-4">Tidak ada artikel yang mengandung kata kunci tersebut di judul maupun isi.</p>
-      <button onclick="resetHome()" class="px-4 py-2 text-xs font-semibold rounded-full brand-bg text-white">
-        Tampilkan Semua Artikel
+      <div class="w-14 h-14 sticker sticker-red mx-auto mb-4 flex items-center justify-center rotate-3 text-2xl">!</div>
+      <h3 class="display text-xl mb-1 text-paper">GA KETEMU</h3>
+      <p class="text-sm text-zinc-400 mb-4 font-mono">Keyword itu ga ada di artikel manapun. Coba kata lain.</p>
+      <button onclick="resetHome()" class="display text-xs bg-lime-400 text-ink-950 px-5 py-2.5 border-2 border-ink-950 hover:bg-hot-500 hover:text-white" style="box-shadow:3px 3px 0 #070708;">
+        TAMPILKAN SEMUA
       </button>
     </div>
 
-    <!-- Infinite scroll loader -->
     <div id="infiniteLoader" class="py-10 flex flex-col items-center justify-center gap-2 text-zinc-500">
       <div class="flex items-end gap-1 h-5">
-        <span class="wave-bar w-1 h-full bg-brand-500 rounded-sm"></span>
-        <span class="wave-bar w-1 h-full bg-grape-500 rounded-sm"></span>
-        <span class="wave-bar w-1 h-full bg-brand-500 rounded-sm"></span>
-        <span class="wave-bar w-1 h-full bg-grape-500 rounded-sm"></span>
+        <span class="w-1 h-full bg-lime-400" style="animation:wave 1.1s ease-in-out infinite;"></span>
+        <span class="w-1 h-full bg-hot-500" style="animation:wave 1.1s ease-in-out infinite .15s;"></span>
+        <span class="w-1 h-full bg-lime-400" style="animation:wave 1.1s ease-in-out infinite .3s;"></span>
+        <span class="w-1 h-full bg-hot-500" style="animation:wave 1.1s ease-in-out infinite .45s;"></span>
       </div>
-      <span class="text-xs tracking-wider uppercase">Memuat kurasi berikutnya…</span>
+      <span class="text-[10px] font-mono uppercase tracking-[0.3em]">Loading next drop…</span>
     </div>
   </main>
 
-  <!-- ================= MINI NOW READING BAR ================= -->
+  <!-- MINI NOW READING BAR -->
   <div id="miniNowReading" class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-xl hidden">
-    <div class="bg-ink-900/95 dark:bg-ink-850/95 backdrop-blur-xl text-white px-3 sm:px-4 py-2.5 rounded-2xl shadow-2xl border border-white/10 flex items-center justify-between gap-3">
+    <div class="bg-ink-900 border-2 border-lime-400 text-paper px-3 sm:px-4 py-2.5 flex items-center justify-between gap-3" style="box-shadow:5px 5px 0 #FF2D2D;">
       <div class="flex items-center gap-3 min-w-0 cursor-pointer flex-1" onclick="reopenLastArticle()">
-        <img id="miniThumb" src="" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-ink-800" />
+        <img id="miniThumb" src="" alt="" class="w-10 h-10 object-cover shrink-0 border border-lime-400" />
         <div class="min-w-0">
-          <div class="text-[10px] uppercase tracking-widest text-brand-400 font-semibold flex items-center gap-1.5">
+          <div class="text-[10px] uppercase tracking-widest text-lime-400 font-bold flex items-center gap-1.5 display">
             <span class="eq"><span></span><span></span><span></span><span></span></span>
-            Sedang Dibaca
+            NOW READING
           </div>
-          <div id="miniTitle" class="text-xs font-medium truncate">Judul Artikel</div>
+          <div id="miniTitle" class="text-xs font-semibold truncate font-mono">Judul Artikel</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="reopenLastArticle()" class="px-3 py-1.5 rounded-full brand-bg text-white text-xs font-semibold hover:opacity-90 transition">
-          Buka
-        </button>
-        <button onclick="closeMiniBar()" class="p-1.5 text-zinc-400 hover:text-white" title="Tutup">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
+        <button onclick="reopenLastArticle()" class="display text-[11px] bg-lime-400 text-ink-950 px-3 py-1.5 border-2 border-ink-950 hover:bg-hot-500 hover:text-white">BUKA</button>
+        <button onclick="closeMiniBar()" class="p-1.5 text-zinc-400 hover:text-hot-500" title="Tutup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= FULLSCREEN HORIZONTAL READER ================= -->
-  <div id="readerOverlay" class="fixed inset-0 z-50 hidden bg-white dark:bg-ink-950 flex flex-col">
-
-    <!-- Reader top bar -->
-    <div class="h-14 px-3 sm:px-5 border-b border-zinc-200 dark:border-ink-800 flex items-center justify-between shrink-0 bg-white/90 dark:bg-ink-950/90 backdrop-blur-md">
-      <button onclick="closeReader()" class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
-        </svg>
-        <span class="hidden sm:inline">Kembali ke Feed</span>
-        <span class="sm:hidden">Kembali</span>
+  <!-- FULLSCREEN HORIZONTAL READER -->
+  <div id="readerOverlay" class="fixed inset-0 z-50 hidden bg-ink-950 flex flex-col">
+    <div class="h-14 px-3 sm:px-5 border-b-2 border-lime-400 flex items-center justify-between shrink-0 bg-ink-950/95 backdrop-blur-md">
+      <button onclick="closeReader()" class="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-paper hover:text-lime-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        <span class="hidden sm:inline">← Feed</span>
+        <span class="sm:hidden">←</span>
       </button>
-
       <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="navigateSlide(-1)" id="prevSlideBtn" class="p-1.5 rounded-full border border-zinc-200 dark:border-ink-800 hover:bg-zinc-100 dark:hover:bg-ink-800 disabled:opacity-30" title="Artikel Sebelumnya (←)">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
+        <button onclick="navigateSlide(-1)" id="prevSlideBtn" class="p-1.5 border-2 border-ink-700 hover:border-lime-400 hover:text-lime-400 disabled:opacity-30" title="Sebelumnya (←)">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
         </button>
-        <span id="slideCounter" class="text-xs font-mono text-zinc-500">1 / 10</span>
-        <button onclick="navigateSlide(1)" id="nextSlideBtn" class="flex items-center gap-1 px-2.5 py-1 rounded-full brand-bg text-white text-xs font-medium hover:opacity-90 disabled:opacity-30" title="Geser ke Kanan / Artikel Berikutnya (→)">
-          <span class="hidden sm:inline">Berikutnya</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-          </svg>
+        <span id="slideCounter" class="text-xs font-mono font-bold text-lime-400">1 / 10</span>
+        <button onclick="navigateSlide(1)" id="nextSlideBtn" class="display text-[11px] flex items-center gap-1 bg-lime-400 text-ink-950 px-3 py-1.5 border-2 border-ink-950 hover:bg-hot-500 hover:text-white disabled:opacity-30" title="Berikutnya (→)">
+          <span class="hidden sm:inline">NEXT</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
         </button>
       </div>
     </div>
-
-    <!-- Horizontal track -->
     <div id="readerTrack" class="reader-track flex-1 h-[calc(100vh-3.5rem)]"></div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CURATED ARTICLES — AudioNusa (audio & musik Nusantara)
-    // =========================================================================
+    // 1. CURATED ARTICLES
     const BASE_ARTICLES = [
       {
-        id: 'an-1',
-        category: 'Tradisi & Etnik',
-        readTime: '5 Mnt Baca',
-        date: '29 Nov 2026',
+        id: 'an-1', category: 'Tradisi & Etnik', readTime: '5 Mnt Baca', date: '29 Nov 2026',
         title: 'Gamelan Frekuensi Rendah: Kembali ke Akar Resonansi Perunggu',
-        caption: 'Eksplorasi ensemble gamelan Jawa yang mengandalkan getaran sub-frekuensi daripada melodi tinggi untuk meditasi mendalam.',
-        image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[4/5]',
-        author: 'Raka Mahendra',
+        caption: 'Ensemble gamelan Jawa yang mengandalkan getaran sub-frekuensi daripada melodi tinggi untuk meditasi mendalam.',
+        image: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[4/5]', author: 'Raka Mahendra',
         takeaways: [
           'Instrumen saron demung dan kenong japuh menghasilkan fundamental di bawah 80 Hz yang terasa di rongga dada.',
           'Tempo lambat irama Irama Lanang dipakai sebagai terapi neurologis pada pasien stres kronis di Solo.',
@@ -348,15 +316,11 @@
         ]
       },
       {
-        id: 'an-2',
-        category: 'Indie & Lokal',
-        readTime: '4 Mnt Baca',
-        date: '28 Nov 2026',
+        id: 'an-2', category: 'Indie & Lokal', readTime: '4 Mnt Baca', date: '28 Nov 2026',
         title: 'Lo-Fi Indonesia: Gelombang Bedroom Producer Pasca Pandemi',
         caption: 'Bagaimana ratusan produsen muda di kos-kosan Bandung dan Yogyakarta merakit estetika bunyi lembap dengan budget nol.',
-        image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[16/11]',
-        author: 'Nadia Kusuma',
+        image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[16/11]', author: 'Nadia Kusuma',
         takeaways: [
           'Mayoritas track direkam menggunakan DAC USB seharga ratusan ribu dan headphone gaming bekas.',
           'Sampling dialog film Indonesia era 90-an menjadi ciri khas untuk membangun nostalgia kolektif.',
@@ -369,15 +333,11 @@
         ]
       },
       {
-        id: 'an-3',
-        category: 'Tradisi & Etnik',
-        readTime: '6 Mnt Baca',
-        date: '27 Nov 2026',
+        id: 'an-3', category: 'Tradisi & Etnik', readTime: '6 Mnt Baca', date: '27 Nov 2026',
         title: 'Sinden Kontemporer: Vokal Tradisi Bertemu Granular Synthesis',
         caption: 'Kolaborasi penyanyi pesindenan dengan produsen musik elektronika yang membedah vokal hingga level butiran.',
-        image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd18?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[3/4]',
-        author: 'Clara Tan',
+        image: 'https://images.unsplash.com/photo-1516280440614-37939bbacd18?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[3/4]', author: 'Clara Tan',
         takeaways: [
           'Cengkok sindhen diurai menjadi ribuan grain berdurasi 20-50 milidetik lalu disebar stereofonik.',
           'Penyanyi tetap tampil live secara langsung; elektronika hanya memperluas ruang akustik.',
@@ -386,19 +346,15 @@
         content: [
           'Vokal pesindenan memiliki getaran cengkok yang kompleks — melismatic, berosilasi, dan penuh ornamentasi. Ketika direkam lalu diproses melalui synth granular, satu suara dapat berubah menjadi pad tebal berdurasi menit.',
           'Yang menarik bukan teknologinya, melainkan filosofi pertemuannya. Penyanyi tidak dijadikan sample pasif; mereka bernyanyi langsung di atas panggung, sementara produsen memanipulasi vokal yang baru saja terucap. Dua lapis waktu bertemu di ruang yang sama.',
-          'Penonten yang terbiasa dengan konser gamelan murni awalnya terkejut. Namun setelah menit kelima, banyak yang mengaku lupa batas antara suara manusia dan mesin — sebuah pengalaman estetik yang oleh komposer disebut "post-human ritual".'
+          'Penonton yang terbiasa dengan konser gamelan murni awalnya terkejut. Namun setelah menit kelima, banyak yang mengaku lupa batas antara suara manusia dan mesin — sebuah pengalaman estetik yang oleh komposer disebut "post-human ritual".'
         ]
       },
       {
-        id: 'an-4',
-        category: 'Format & Fisik',
-        readTime: '5 Mnt Baca',
-        date: '26 Nov 2026',
+        id: 'an-4', category: 'Format & Fisik', readTime: '5 Mnt Baca', date: '26 Nov 2026',
         title: 'Kebangkitan Vinil di Jakarta: Toko Kecil yang Menolak Streaming',
         caption: 'Tiga butik vinil independen di kawasan Kemang dan Cikini yang bertahan di tengah dominasi platform digital.',
-        image: 'https://images.unsplash.com/photo-1461784121038-f088ca1ef77ca?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[16/10]',
-        author: 'Dimas Pratama',
+        image: 'https://images.unsplash.com/photo-1461784121038-f088ca1ef77ca?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[16/10]', author: 'Dimas Pratama',
         takeaways: [
           'Penjualan vinil di Indonesia naik 18% per tahun meski total volume masih kecil dibanding CD.',
           'Toko-toko ini menjadi ruang sosial: pembeli ngobrol 40 menit sebelum memutuskan beli satu keping.',
@@ -411,15 +367,11 @@
         ]
       },
       {
-        id: 'an-5',
-        category: 'Field Recording',
-        readTime: '7 Mnt Baca',
-        date: '25 Nov 2026',
+        id: 'an-5', category: 'Field Recording', readTime: '7 Mnt Baca', date: '25 Nov 2026',
         title: 'Hutan Kalimantan sebagai Orkestra: Petualangan Ambient 72 Jam',
         caption: 'Seorang sound artist merekam lanskap sonore hutan hujan tropis dengan array mikrofon binaural presisi tinggi.',
-        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[4/5]',
-        author: 'Larasati Putri',
+        image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[4/5]', author: 'Larasati Putri',
         takeaways: [
           'Rekaman dilakukan dengan head dummy binaural untuk menangkap arah sumber suara secara akurat.',
           'Ditemukan pola koro pagi yang dimulai pukul 04:42 dan berakhir tepat saat matahari terbit.',
@@ -432,15 +384,11 @@
         ]
       },
       {
-        id: 'an-6',
-        category: 'Indie & Lokal',
-        readTime: '4 Mnt Baca',
-        date: '24 Nov 2026',
+        id: 'an-6', category: 'Indie & Lokal', readTime: '4 Mnt Baca', date: '24 Nov 2026',
         title: 'Indie Surf Rock Bali: Gelombang Reverb yang Melintasi Pantai',
         caption: 'Adegan kecil gitaris Bali yang memadukan twang surf rock klasik dengan ritme gamelan dan lagu berbahasa Bali.',
-        image: 'https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[3/4]',
-        author: 'Bima Sakti',
+        image: 'https://images.unsplash.com/photo-1502635385003-ee1e6a1a742d?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[3/4]', author: 'Bima Sakti',
         takeaways: [
           'Penggunaan spring reverb tank analog memberi karakter "wet" khas surf sejak tahun 60-an.',
           'Lirik bilingual Bali-Indonesia memperkuat identitas tanpa kehilangan daya jangkau pasar.',
@@ -453,15 +401,11 @@
         ]
       },
       {
-        id: 'an-7',
-        category: 'Tradisi & Etnik',
-        readTime: '5 Mnt Baca',
-        date: '23 Nov 2026',
+        id: 'an-7', category: 'Tradisi & Etnik', readTime: '5 Mnt Baca', date: '23 Nov 2026',
         title: 'Kulintang Modern Sulawesi: Poliritmi yang Menolak Metronom',
         caption: 'Pemuda Sulawesi Tengah yang merestorasi ensemble kulintang dengan pendekatan komposisi kontemporer.',
-        image: 'https://images.unsplash.com/photo-1526129318478-62ed80790df0?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[16/10]',
-        author: 'Surya Wijaya',
+        image: 'https://images.unsplash.com/photo-1526129318478-62ed80790df0?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[16/10]', author: 'Surya Wijaya',
         takeaways: [
           'Kulintang terdiri dari 8 gong kecil disusun melodi dengan 5 gong besar sebagai ostinato bass.',
           'Pola ritme menggunakan sistem siklus 16 ketukan yang tidak lurus dengan meter Barat.',
@@ -474,15 +418,11 @@
         ]
       },
       {
-        id: 'an-8',
-        category: 'Field Recording',
-        readTime: '6 Mnt Baca',
-        date: '22 Nov 2026',
+        id: 'an-8', category: 'Field Recording', readTime: '6 Mnt Baca', date: '22 Nov 2026',
         title: 'Pasar Beringharjo Pukul Lima Pagi: Arsip Sonore yang Hilang',
         caption: 'Proyek dokumentasi audio pasar tradisional Yogyakarta sebelum revitalisasi mengubah lanskap akustiknya.',
-        image: 'https://images.unsplash.com/photo-1543364193-fa15ce8da70c?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[4/5]',
-        author: 'Dr. Aris Setiawan',
+        image: 'https://images.unsplash.com/photo-1543364193-fa15ce8da70c?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[4/5]', author: 'Dr. Aris Setiawan',
         takeaways: [
           'Rekaman dilakukan setiap hari selama 30 hari pukul 04:30-06:30 dengan mikrofon shotgun dan binaural.',
           'Identifikasi 47 suara khas termasuk ritme tawar-menawar dan denting timbangan mekanik.',
@@ -495,15 +435,11 @@
         ]
       },
       {
-        id: 'an-9',
-        category: 'Industri & Bisnis',
-        readTime: '5 Mnt Baca',
-        date: '21 Nov 2026',
+        id: 'an-9', category: 'Industri & Bisnis', readTime: '5 Mnt Baca', date: '21 Nov 2026',
         title: 'Dangdut Koplo 2026: BPM Cepat dan Dominasi Algoritma TikTok',
         caption: 'Bagaimana genre yang dulu dianggap "kampungan" menjadi mesin streaming paling efisien di Indonesia.',
-        image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[16/10]',
-        author: 'Nadia Kusuma',
+        image: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[16/10]', author: 'Nadia Kusuma',
         takeaways: [
           'BPM rata-rata naik dari 95 (era 90-an) menjadi 145 pada subgenre koplo modern.',
           'Hook 15 detik dirancang spesifik untuk format video pendek TikTok dan Reels.',
@@ -516,15 +452,11 @@
         ]
       },
       {
-        id: 'an-10',
-        category: 'Kultur & Sosial',
-        readTime: '6 Mnt Baca',
-        date: '20 Nov 2026',
+        id: 'an-10', category: 'Kultur & Sosial', readTime: '6 Mnt Baca', date: '20 Nov 2026',
         title: 'Wayang Kontemporer & Sound Design: Saat Dalang Menjadi Composer',
         caption: 'Kelompok wayang eksperimental yang mengintegrasikan sound design sinematik ke dalam pertunjukan tradisional.',
-        image: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=900&q=80',
-        aspect: 'aspect-[4/5]',
-        author: 'Raka Mahendra',
+        image: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=1200&q=80',
+        aspect: 'aspect-[4/5]', author: 'Raka Mahendra',
         takeaways: [
           'Suket dan kepyak dipasangi kontak mikrofon untuk menghasilkan tekstur grain elektronik.',
           'Score pertunjukan disusun real-time oleh dalang melalui foot-controller dan sampler.',
@@ -538,9 +470,7 @@
       }
     ];
 
-    // =========================================================================
     // 2. STATE
-    // =========================================================================
     let allArticles = [...BASE_ARTICLES];
     let filteredArticles = [...allArticles];
     let activeCategory = 'Semua';
@@ -551,12 +481,12 @@
     let currentSlideIndex = 0;
     let isLoadingMore = false;
     let batchCounter = 1;
+    let heroArticleId = BASE_ARTICLES[0].id;
 
-    // =========================================================================
     // 3. INIT
-    // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
+      renderHero();
       renderCategoryChips();
       updateSavedBadge();
       applyFilters();
@@ -566,36 +496,42 @@
     });
 
     function initTheme() {
-      const savedTheme = localStorage.getItem('audionusa_theme');
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
+      const t = localStorage.getItem('audionusa_theme');
+      if (t === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
     }
     function toggleTheme() {
-      const html = document.documentElement;
-      html.classList.toggle('dark');
-      localStorage.setItem('audionusa_theme', html.classList.contains('dark') ? 'dark' : 'light');
+      const h = document.documentElement;
+      h.classList.toggle('dark');
+      localStorage.setItem('audionusa_theme', h.classList.contains('dark') ? 'dark' : 'light');
     }
 
-    // =========================================================================
-    // 4. CATEGORY + SEARCH
-    // =========================================================================
+    // 4. HERO
+    function renderHero() {
+      const art = BASE_ARTICLES.find(a => a.id === heroArticleId) || BASE_ARTICLES[0];
+      document.getElementById('heroImg').src = art.image;
+      document.getElementById('heroCat').textContent = art.category;
+      document.getElementById('heroTitle').textContent = art.title;
+      document.getElementById('heroCaption').textContent = art.caption;
+      document.getElementById('heroMeta').textContent = `${art.author} · ${art.date} · ${art.readTime}`;
+    }
+    function openHero() {
+      let idx = filteredArticles.findIndex(a => a.id === heroArticleId);
+      if (idx === -1) { resetHome(); idx = filteredArticles.findIndex(a => a.id === heroArticleId); }
+      if (idx !== -1) openReader(idx);
+    }
+
+    // 5. CATEGORY + SEARCH
     function renderCategoryChips() {
       const categories = ['Semua', ...new Set(BASE_ARTICLES.map(a => a.category))];
       const container = document.getElementById('categoryChips');
       container.innerHTML = categories.map(cat => {
         const isActive = cat === activeCategory && !showSavedOnly;
-        // Use data attribute + addEventListener (NOT inline onclick) so categories
-        // containing "&" or quotes don't break HTML attribute parsing.
         return `
           <button data-cat="${escapeHtml(cat)}"
-            class="px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all ${
-              isActive
-                ? 'brand-bg text-white shadow-sm'
-                : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-ink-850 dark:text-zinc-300 dark:hover:bg-ink-800'
-            }">
+            class="px-3 sm:px-4 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider whitespace-nowrap transition-all border-2 ${isActive
+              ? 'chip-active border-lime-400'
+              : 'border-ink-700 text-zinc-300 hover:border-lime-400 hover:text-lime-400'}">
             ${escapeHtml(cat)}
           </button>`;
       }).join('');
@@ -603,7 +539,6 @@
         btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat')));
       });
     }
-
     function selectCategory(cat) {
       activeCategory = cat;
       showSavedOnly = false;
@@ -621,8 +556,8 @@
     }
     function updateSavedButtonVisual() {
       const btn = document.getElementById('bookmarkFilterBtn');
-      if (showSavedOnly) btn.classList.add('ring-2','ring-brand-500','bg-brand-500/10');
-      else btn.classList.remove('ring-2','ring-brand-500','bg-brand-500/10');
+      if (showSavedOnly) btn.classList.add('bg-lime-400/10','border-lime-400','text-lime-400');
+      else btn.classList.remove('bg-lime-400/10','border-lime-400','text-lime-400');
     }
 
     const searchInput = document.getElementById('searchInput');
@@ -633,17 +568,12 @@
       applyFilters();
     });
     function clearSearch() {
-      searchInput.value = '';
-      searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      applyFilters();
+      searchInput.value = ''; searchQuery = '';
+      clearSearchBtn.classList.add('hidden'); applyFilters();
     }
     function resetHome() {
-      activeCategory = 'Semua';
-      showSavedOnly = false;
-      clearSearch();
-      updateSavedButtonVisual();
-      renderCategoryChips();
+      activeCategory = 'Semua'; showSavedOnly = false;
+      clearSearch(); updateSavedButtonVisual(); renderCategoryChips();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -659,91 +589,77 @@
       renderMasonryGrid();
       updateStatusText();
     }
-
     function updateStatusText() {
-      const statusEl = document.getElementById('statusText');
+      const el = document.getElementById('statusText');
       const loader = document.getElementById('infiniteLoader');
       if (searchQuery) {
-        statusEl.innerHTML = `Ditemukan <strong class="text-zinc-900 dark:text-white">${filteredArticles.length}</strong> artikel untuk "<span class="text-brand-500 font-medium">${escapeHtml(searchQuery)}</span>"`;
+        el.innerHTML = `Ditemukan <span class="text-lime-400 font-bold">${filteredArticles.length}</span> untuk "<span class="text-hot-500">${escapeHtml(searchQuery)}</span>"`;
         loader.classList.add('hidden');
       } else if (showSavedOnly) {
-        statusEl.innerHTML = `Menampilkan <strong class="text-zinc-900 dark:text-white">${filteredArticles.length}</strong> artikel tersimpan`;
+        el.innerHTML = `<span class="text-lime-400 font-bold">${filteredArticles.length}</span> tersimpan`;
         loader.classList.add('hidden');
       } else {
-        statusEl.innerHTML = `Menampilkan kurasi <strong class="text-zinc-900 dark:text-white">${activeCategory}</strong> • ${filteredArticles.length} artikel`;
+        el.innerHTML = activeCategory === 'Semua'
+          ? `Semua · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`
+          : `${escapeHtml(activeCategory)} · <span class="text-lime-400 font-bold">${filteredArticles.length}</span> artikel`;
         loader.classList.remove('hidden');
       }
     }
 
-    // =========================================================================
-    // 5. MASONRY RENDERER (Unsplash + Uncrate caption)
-    // =========================================================================
+    // 6. MASONRY
     function renderMasonryGrid() {
       const grid = document.getElementById('masonryGrid');
       const emptyState = document.getElementById('emptyState');
-      if (filteredArticles.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        return;
-      }
+      if (filteredArticles.length === 0) { grid.innerHTML = ''; emptyState.classList.remove('hidden'); return; }
       emptyState.classList.add('hidden');
       grid.innerHTML = filteredArticles.map((art, index) => {
         const isSaved = savedIds.includes(art.id);
         const snippet = getSearchContextSnippet(art, searchQuery);
+        const rot = ['rotate-0','-rotate-1','rotate-1','-rotate-2','rotate-2'][index % 5];
         return `
           <article class="masonry-item group cursor-pointer fade-up" onclick="openReader(${index})">
-            <div class="relative overflow-hidden rounded-xl bg-zinc-200 dark:bg-ink-850 ${art.aspect}">
+            <div class="relative overflow-hidden bg-ink-850 border-2 border-ink-700 group-hover:border-lime-400 transition-colors ${art.aspect}">
               <img src="${art.image}" alt="${escapeHtml(art.title)}" loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-              <div class="absolute inset-0 hero-overlay opacity-70 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div class="absolute top-3 left-3">
-                <span class="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider brand-bg text-white backdrop-blur-md shadow">
-                  ${art.category}
-                </span>
-              </div>
-              <button onclick="event.stopPropagation(); toggleSaveArticle('${art.id}')"
-                aria-label="Simpan artikel"
-                class="absolute top-3 right-3 p-2 rounded-full bg-black/60 hover:bg-black text-white backdrop-blur-md transition-transform active:scale-90">
-                <svg class="w-4 h-4 ${isSaved ? 'fill-brand-400 text-brand-400' : 'text-white'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]" />
+              <div class="absolute inset-0 hero-overlay opacity-80 group-hover:opacity-100 transition-opacity"></div>
+              <div class="absolute top-3 left-3 sticker ${rot} px-2 py-0.5 text-[10px]">${escapeHtml(art.category)}</div>
+              <button onclick="event.stopPropagation(); toggleSaveArticle('${art.id}')" aria-label="Simpan"
+                class="absolute top-3 right-3 p-1.5 bg-ink-950 border-2 ${isSaved ? 'border-lime-400 text-lime-400' : 'border-paper text-paper'} hover:border-lime-400 hover:text-lime-400 transition-colors">
+                <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-lime-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
                 </svg>
               </button>
               <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-black shadow flex items-center gap-1">
-                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  Baca
+                <span class="display text-[10px] bg-lime-400 text-ink-950 px-2.5 py-1 border-2 border-ink-950 flex items-center gap-1">
+                  <svg class="w-2.5 h-2.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  BACA
                 </span>
               </div>
             </div>
-            <div class="pt-3.5 px-0.5">
-              <div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
-                <span>${art.readTime}</span><span>•</span><span>${art.author}</span>
+            <div class="pt-3 px-0.5">
+              <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">
+                <span class="text-hot-500">●</span><span>${art.readTime}</span><span>·</span><span>${art.author}</span>
               </div>
-              <h2 class="text-base sm:text-[17px] font-bold leading-snug text-zinc-900 dark:text-zinc-100 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+              <h2 class="display text-sm sm:text-base leading-tight text-paper group-hover:text-lime-400 transition-colors">
                 ${highlightText(art.title, searchQuery)}
               </h2>
-              <p class="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-3">
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-400 line-clamp-3">
                 ${highlightText(art.caption, searchQuery)}
               </p>
               ${snippet ? `
-                <div class="mt-2.5 p-2.5 rounded-lg bg-brand-500/10 border border-brand-500/20 text-xs text-zinc-700 dark:text-zinc-300">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 block mb-0.5">Cocok di dalam isi:</span>
-                  "…${highlightText(snippet, searchQuery)}…"
+                <div class="mt-2.5 p-2 border-l-2 border-lime-400 bg-lime-400/5 text-[11px] text-zinc-300 font-mono">
+                  <span class="text-lime-400 font-bold">→ MATCH:</span> …${highlightText(snippet, searchQuery)}…
                 </div>` : ''}
             </div>
           </article>`;
       }).join('');
     }
 
-    // =========================================================================
-    // 6. INFINITE SCROLL DOWN
-    // =========================================================================
+    // 7. INFINITE SCROLL
     function setupInfiniteScroll() {
       const loader = document.getElementById('infiniteLoader');
       const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !isLoadingMore && !searchQuery && !showSavedOnly) {
-          loadMoreArticles();
-        }
+        if (entries[0].isIntersecting && !isLoadingMore && !searchQuery && !showSavedOnly) loadMoreArticles();
       }, { rootMargin: '300px' });
       observer.observe(loader);
     }
@@ -752,9 +668,7 @@
       setTimeout(() => {
         batchCounter++;
         const next = BASE_ARTICLES.map((item, idx) => ({
-          ...item,
-          id: `${item.id}-vol-${batchCounter}-${idx}`,
-          date: `Edisi Arsip #${batchCounter}`
+          ...item, id: `${item.id}-vol-${batchCounter}-${idx}`, date: `Edisi #${String(batchCounter).padStart(3,'0')}`
         }));
         next.sort(() => Math.random() - 0.5);
         allArticles = [...allArticles, ...next];
@@ -763,71 +677,61 @@
       }, 450);
     }
 
-    // =========================================================================
-    // 7. HORIZONTAL RIGHT-SCROLL READER
-    // =========================================================================
+    // 8. HORIZONTAL READER
     function openReader(startIndex) {
       currentSlideIndex = startIndex;
       const overlay = document.getElementById('readerOverlay');
       const track = document.getElementById('readerTrack');
-
       track.innerHTML = filteredArticles.map((art, idx) => {
         const isSaved = savedIds.includes(art.id);
         return `
           <section class="reader-slide px-4 sm:px-8 py-6 sm:py-10" data-index="${idx}">
             <div class="max-w-3xl mx-auto pb-24">
-              <div class="mb-5 sm:mb-6 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-ink-800 pb-3">
-                <span class="uppercase tracking-widest font-semibold brand-gradient">${art.category}</span>
-                <span class="flex items-center gap-1.5"><span class="eq"><span></span><span></span><span></span><span></span></span> Geser ke kanan →</span>
+              <div class="mb-5 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest border-b-2 border-ink-800 pb-3">
+                <span class="text-lime-400 font-bold">${escapeHtml(art.category)}</span>
+                <span class="flex items-center gap-1.5 text-zinc-500"><span class="eq"><span></span><span></span><span></span><span></span></span> SWIPE →</span>
               </div>
-              <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-zinc-900 dark:text-white mb-4">
-                ${highlightText(art.title, searchQuery)}
-              </h1>
-              <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-300 leading-relaxed mb-6">
-                ${highlightText(art.caption, searchQuery)}
-              </p>
-              <div class="flex flex-wrap items-center justify-between gap-4 py-3 mb-8 border-y border-zinc-200 dark:border-ink-800 text-xs text-zinc-500 dark:text-zinc-400">
-                <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                  <span class="font-semibold text-zinc-900 dark:text-zinc-200">${art.author}</span>
-                  <span>•</span><span>${art.date}</span>
-                  <span>•</span><span>${art.readTime}</span>
+              <h1 class="display text-3xl sm:text-4xl md:text-5xl text-paper mb-4">${highlightText(art.title, searchQuery)}</h1>
+              <p class="text-base sm:text-lg text-zinc-300 leading-relaxed mb-6 font-serif">${highlightText(art.caption, searchQuery)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-4 py-3 mb-8 border-y-2 border-ink-800 text-[11px] font-mono uppercase text-zinc-500">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-lime-400 font-bold">${escapeHtml(art.author)}</span><span>·</span><span>${art.date}</span><span>·</span><span>${art.readTime}</span>
                 </div>
                 <button onclick="toggleSaveArticle('${art.id}', true)"
-                  class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-zinc-300 dark:border-ink-700 hover:bg-zinc-100 dark:hover:bg-ink-800 text-zinc-800 dark:text-zinc-200 font-medium transition">
-                  <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-brand-500 text-brand-500' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                  class="flex items-center gap-1.5 px-3 py-1.5 border-2 ${isSaved ? 'border-lime-400 text-lime-400 bg-lime-400/10' : 'border-ink-700 text-zinc-300'} hover:border-lime-400 hover:text-lime-400 font-bold uppercase transition">
+                  <svg class="w-3.5 h-3.5 ${isSaved ? 'fill-lime-400' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
                   </svg>
-                  <span>${isSaved ? 'Tersimpan' : 'Simpan Artikel'}</span>
+                  <span>${isSaved ? 'SAVED' : 'SAVE'}</span>
                 </button>
               </div>
-              <figure class="mb-8">
-                <img src="${art.image}" alt="${escapeHtml(art.title)}"
-                  class="w-full max-h-[520px] object-cover rounded-2xl shadow-lg bg-zinc-100 dark:bg-ink-850" />
+              <figure class="mb-8 relative">
+                <img src="${art.image}" alt="${escapeHtml(art.title)}" class="w-full max-h-[520px] object-cover border-2 border-ink-700" style="box-shadow:6px 6px 0 #FF2D2D;" />
               </figure>
-              <div class="mb-8 p-5 sm:p-6 rounded-2xl bg-zinc-100 dark:bg-ink-900/90 border border-zinc-200 dark:border-ink-800">
-                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-3">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                  <span>Poin Inti (Key Takeaways)</span>
+              <div class="mb-8 p-5 sm:p-6 border-2 border-lime-400 bg-lime-400/5" style="box-shadow:5px 5px 0 #FF2D2D;">
+                <div class="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-lime-400 mb-3">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                  <span>KEY TAKEAWAYS</span>
                 </div>
-                <ul class="space-y-2.5 text-sm sm:text-base text-zinc-800 dark:text-zinc-200">
-                  ${art.takeaways.map(p => `<li class="flex items-start gap-2.5"><span class="text-brand-500 font-bold mt-0.5">•</span><span>${highlightText(p, searchQuery)}</span></li>`).join('')}
+                <ul class="space-y-2.5 text-sm sm:text-base text-zinc-200">
+                  ${art.takeaways.map(p => `<li class="flex items-start gap-2.5"><span class="text-lime-400 font-bold mt-0.5">▸</span><span>${highlightText(p, searchQuery)}</span></li>`).join('')}
                 </ul>
               </div>
-              <div class="space-y-5 font-serif text-lg sm:text-xl leading-relaxed text-zinc-800 dark:text-zinc-200">
+              <div class="space-y-5 font-serif text-lg sm:text-xl leading-relaxed text-zinc-200">
                 ${art.content.map(p => `<p>${highlightText(p, searchQuery)}</p>`).join('')}
               </div>
               ${idx < filteredArticles.length - 1 ? `
-                <div class="mt-12 pt-8 border-t border-zinc-200 dark:border-ink-800 flex items-center justify-between gap-4">
+                <div class="mt-12 pt-6 border-t-2 border-ink-800 flex items-center justify-between gap-4">
                   <div class="min-w-0">
-                    <span class="text-[11px] uppercase tracking-widest text-zinc-500 block">Selanjutnya dalam Antrean</span>
-                    <span class="font-bold text-base text-zinc-900 dark:text-white truncate block max-w-[220px] sm:max-w-md">${escapeHtml(filteredArticles[idx + 1].title)}</span>
+                    <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-500 block">NEXT IN QUEUE</span>
+                    <span class="display text-sm text-paper truncate block max-w-[220px] sm:max-w-md">${escapeHtml(filteredArticles[idx + 1].title)}</span>
                   </div>
-                  <button onclick="navigateSlide(1)" class="shrink-0 px-4 py-2.5 rounded-full brand-bg text-white text-xs font-semibold hover:opacity-90">
-                    Geser Kanan →
+                  <button onclick="navigateSlide(1)" class="shrink-0 display text-[11px] bg-lime-400 text-ink-950 px-4 py-2.5 border-2 border-ink-950 hover:bg-hot-500 hover:text-white" style="box-shadow:3px 3px 0 #070708;">
+                    SWIPE →
                   </button>
                 </div>` : `
-                <div class="mt-12 pt-8 border-t border-zinc-200 dark:border-ink-800 text-center text-xs text-zinc-500">
-                  Anda telah mencapai akhir antrean. Tekan Esc untuk kembali ke feed.
+                <div class="mt-12 pt-6 border-t-2 border-ink-800 text-center text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                  ✦ End of queue · Esc to feed ✦
                 </div>`}
             </div>
           </section>`;
@@ -852,7 +756,6 @@
         }, 60);
       };
     }
-
     function navigateSlide(dir) {
       const track = document.getElementById('readerTrack');
       const ti = Math.max(0, Math.min(filteredArticles.length - 1, currentSlideIndex + dir));
@@ -881,9 +784,7 @@
       });
     }
 
-    // =========================================================================
-    // 8. BOOKMARKS + MINI BAR
-    // =========================================================================
+    // 9. BOOKMARKS + MINI BAR
     function toggleSaveArticle(id, insideReader = false) {
       if (savedIds.includes(id)) savedIds = savedIds.filter(i => i !== id);
       else savedIds.push(id);
@@ -895,9 +796,7 @@
         if (cur) openReader(currentSlideIndex);
       }
     }
-    function updateSavedBadge() {
-      document.getElementById('savedCount').textContent = savedIds.length;
-    }
+    function updateSavedBadge() { document.getElementById('savedCount').textContent = savedIds.length; }
     function recordLastRead(article) {
       if (!article) return;
       lastReadArticleId = article.id;
@@ -913,19 +812,12 @@
     }
     function reopenLastArticle() {
       let idx = filteredArticles.findIndex(a => a.id === lastReadArticleId);
-      if (idx === -1) {
-        resetHome();
-        idx = filteredArticles.findIndex(a => a.id === lastReadArticleId);
-      }
+      if (idx === -1) { resetHome(); idx = filteredArticles.findIndex(a => a.id === lastReadArticleId); }
       if (idx !== -1) openReader(idx);
     }
-    function closeMiniBar() {
-      document.getElementById('miniNowReading').classList.add('hidden');
-    }
+    function closeMiniBar() { document.getElementById('miniNowReading').classList.add('hidden'); }
 
-    // =========================================================================
-    // 9. HELPERS
-    // =========================================================================
+    // 10. HELPERS
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
